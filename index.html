@@ -3,332 +3,622 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Art Portfolio & Commission Gallery</title>
-  <!-- นำเข้าฟอนต์ภาษาไทยอ่านง่าย สไตล์มินิมอล -->
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+  <title>BENZ paintly gallery • Portfolio & Commission</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-color: #121212;
-      --card-bg: #1e1e1e;
-      --frame-border: #f5f5f5;
-      --accent-color: #ff7b54;
-      --text-main: #ffffff;
-      --text-muted: #a0a0a0;
+      --bg-cream: #F5F3EE;
+      --card-white: #FFFFFF;
+      --ink-black: #141414;
+      --pop-coral: #FF5D5D;
+      --pop-yellow: #FFD13B;
+      --pop-green: #78B856;
+      --pop-blue: #6EC1E4;
+      --text-muted: #5C5B57;
+      --border-line: #141414;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Prompt', sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-main);
+      background-color: var(--bg-cream);
+      color: var(--ink-black);
       line-height: 1.6;
     }
 
-    /* ส่วนหัวเว็บ (Header & Profile) */
+    /* ================= HEADER & LOGO ================= */
     header {
-      text-align: center;
-      padding: 60px 20px 30px;
-      max-width: 800px;
+      max-width: 1160px;
       margin: 0 auto;
+      padding: 48px 24px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 2px solid var(--border-line);
     }
 
-    header h1 {
-      font-size: 2.2rem;
+    .brand-logo {
+      display: inline-flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    .logo-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 2.1rem;
+      line-height: 0.9;
+      letter-spacing: -1px;
+    }
+
+    .smiley-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--ink-black);
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .logo-bottom {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .coral-block {
+      width: 26px;
+      height: 54px;
+      background-color: var(--pop-coral);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .logo-word-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-paintly {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 2.35rem;
+      line-height: 0.92;
+      letter-spacing: -1.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flower-icon {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .logo-sub {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 6px;
+      color: var(--ink-black);
+      margin-top: 4px;
+      padding-left: 14px;
+    }
+
+    .header-info {
+      max-width: 460px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pop-yellow);
+      border: 1.5px solid var(--border-line);
+      padding: 4px 14px;
+      border-radius: 99px;
+      font-size: 0.82rem;
       font-weight: 600;
-      letter-spacing: 2px;
       margin-bottom: 10px;
     }
 
-    header p {
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--pop-green);
+      border-radius: 50%;
+      border: 1px solid var(--ink-black);
+    }
+
+    .header-info p {
+      font-size: 0.95rem;
       color: var(--text-muted);
-      font-weight: 300;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
-    .social-links a {
-      display: inline-block;
-      color: var(--text-main);
-      text-decoration: none;
-      border: 1px solid #333;
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      margin: 0 5px;
-      transition: 0.2s;
-    }
-
-    .social-links a:hover {
-      border-color: var(--accent-color);
-      color: var(--accent-color);
-    }
-
-    /* แถบปุ่มกรองหมวดหมู่ (Filter Tabs) */
-    .filter-bar {
+    .social-links {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 20px;
-      margin-bottom: 20px;
+    }
+
+    .btn-link {
+      text-decoration: none;
+      color: var(--ink-black);
+      background: var(--card-white);
+      border: 1.5px solid var(--border-line);
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 2px 2px 0px var(--border-line);
+      transition: all 0.15s ease;
+    }
+
+    .btn-link:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--border-line);
+      background: var(--pop-yellow);
+    }
+
+    .btn-link.primary {
+      background: var(--pop-coral);
+      color: #fff;
+    }
+
+    .btn-link.primary:hover {
+      background: #ff4747;
+    }
+
+    /* ================= FILTER BAR & DROPDOWN ================= */
+    .controls-section {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 24px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
 
     .filter-btn {
-      background: var(--card-bg);
-      color: var(--text-muted);
-      border: 1px solid #333;
-      padding: 8px 20px;
-      border-radius: 25px;
+      background: var(--card-white);
+      color: var(--ink-black);
+      border: 1.5px solid var(--border-line);
+      padding: 8px 18px;
+      border-radius: 99px;
       cursor: pointer;
       font-family: 'Prompt', sans-serif;
-      font-size: 0.9rem;
-      transition: all 0.2s;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
     }
 
-    .filter-btn:hover, .filter-btn.active {
-      background: var(--accent-color);
-      color: #fff;
-      border-color: var(--accent-color);
+    .filter-btn:hover {
+      background: #EAE6DD;
     }
 
-    /* ตารางแสดงผลงาน (Masonry Grid) */
+    .filter-btn.active {
+      background: var(--ink-black);
+      color: var(--bg-cream);
+      box-shadow: 3px 3px 0px var(--pop-coral);
+    }
+
+    .occasion-select {
+      background: var(--card-white);
+      color: var(--ink-black);
+      border: 1.5px solid var(--border-line);
+      padding: 8px 18px;
+      border-radius: 99px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .occasion-select:hover {
+      background: #EAE6DD;
+    }
+
+    .occasion-select.active {
+      background: var(--ink-black);
+      color: var(--bg-cream);
+      box-shadow: 3px 3px 0px var(--pop-coral);
+    }
+
+    .item-count {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= GALLERY GRID ================= */
     .gallery-container {
       column-count: 3;
       column-gap: 24px;
-      max-width: 1200px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 0 20px 60px;
+      padding: 10px 24px 80px;
     }
 
-    @media (max-width: 900px) { .gallery-container { column-count: 2; } }
-    @media (max-width: 600px) { .gallery-container { column-count: 1; } }
+    @media (max-width: 920px) { .gallery-container { column-count: 2; } }
+    @media (max-width: 600px) {
+      .gallery-container { column-count: 1; }
+      header { padding-top: 32px; }
+    }
 
-    /* การ์ดรูปภาพ + กรอบรูปจำลอง (Art Frame) */
     .art-card {
       break-inside: avoid;
-      background: var(--card-bg);
-      border-radius: 8px;
+      background: var(--card-white);
+      border: 1.5px solid var(--border-line);
+      border-radius: 12px;
       margin-bottom: 24px;
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.25s ease;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      box-shadow: 4px 4px 0px var(--border-line);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .art-card:hover { transform: translateY(-5px); }
+    .art-card:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: 7px 7px 0px var(--border-line);
+    }
 
-    /* กรอบขาวจำลองรอบรูปวาด */
     .art-frame {
-      background: #252525;
-      padding: 14px;
-      border-bottom: 1px solid #2e2e2e;
+      padding: 14px 14px 0 14px;
+      background: var(--card-white);
     }
 
     .art-frame img {
       width: 100%;
       height: auto;
       display: block;
-      border: 6px solid var(--frame-border);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      border-radius: 6px;
+      border: 1px solid #E5E2DC;
     }
 
-    .art-details { padding: 16px; }
+    .art-details {
+      padding: 14px 16px 16px;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
 
     .badge {
       display: inline-block;
-      font-size: 0.75rem;
-      padding: 3px 10px;
-      border-radius: 4px;
-      margin-bottom: 8px;
+      font-size: 0.72rem;
+      padding: 2px 10px;
+      border-radius: 6px;
       font-weight: 600;
+      border: 1px solid var(--border-line);
     }
 
-    .badge-standard { background: rgba(76, 175, 80, 0.2); color: #81c784; }
-    .badge-plus { background: rgba(255, 123, 84, 0.2); color: #ff8a65; }
-    .badge-personal { background: rgba(100, 181, 246, 0.2); color: #64b5f6; }
+    .badge-standard { background: #E3F5DC; color: #1E4612; }
+    .badge-plus { background: #FFE2E2; color: #7A1414; }
+    .badge-personal { background: #FFF4CC; color: #5E4800; }
+    .badge-preview { background: #DCF2FF; color: #0B4A6F; }
+    .badge-fanart { background: #F0E4FF; color: #4A1575; }
+    .badge-occasion { background: #F5F3EE; color: #141414; }
 
-    .art-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
-    .art-desc { font-size: 0.85rem; color: var(--text-muted); }
+    .art-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink-black);
+      margin-bottom: 3px;
+    }
 
-    /* หน้าต่างขยายดูภาพเต็มจอ (Lightbox Modal) */
+    .art-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    /* ================= LIGHTBOX MODAL ================= */
     .lightbox {
       display: none;
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0, 0, 0, 0.92);
+      background: rgba(20, 20, 20, 0.88);
+      backdrop-filter: blur(4px);
       z-index: 1000;
       justify-content: center;
       align-items: center;
       flex-direction: column;
-      padding: 20px;
+      padding: 24px;
     }
 
     .lightbox.open { display: flex; }
 
-    .lightbox img {
-      max-width: 90%;
-      max-height: 75vh;
-      border: 8px solid var(--frame-border);
-      box-shadow: 0 0 30px rgba(0,0,0,0.8);
+    .lightbox-box {
+      background: var(--bg-cream);
+      padding: 16px;
+      border-radius: 14px;
+      border: 2px solid var(--ink-black);
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-box img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 8px;
+      border: 1px solid #DDD;
     }
 
     .lightbox-caption {
-      margin-top: 15px;
+      margin-top: 12px;
       text-align: center;
-      max-width: 600px;
+      max-width: 560px;
+    }
+
+    .lightbox-caption h3 {
+      font-size: 1.1rem;
+      color: var(--ink-black);
+    }
+
+    .lightbox-caption p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 2px;
     }
 
     .close-btn {
       position: absolute;
-      top: 20px; right: 30px;
-      font-size: 2rem;
+      top: 20px; right: 28px;
+      background: var(--pop-coral);
       color: #fff;
+      border: 2px solid var(--ink-black);
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      border-top: 1.5px solid #DCD8CE;
+      font-size: 0.82rem;
+      color: var(--text-muted);
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. ส่วนหัวเว็บ: แก้ไขชื่อและลิงก์โซเชียลของคุณตรงนี้ -->
+  <!-- 1. ส่วนหัวเว็บ & โลโก้ BENZ paintly gallery -->
   <header>
-    <h1>BENZpaintly</h1>
-    <p>Digital Portrait & Illustration • เปิดรับคิวงานคอมมิชชัน</p>
-    <div class="social-links">
-      <a href="https://instagram.com" target="_blank">Instagram</a>
-      <a href="https://facebook.com" target="_blank">Facebook Page</a>
-      <a href="#commission-rate" onclick="alert('ใส่รายละเอียดเรทราคาหรือลิงก์ทักแชทตรงนี้ได้เลยครับ')">เรทราคา / สั่งงาน</a>
+    <div class="brand-logo">
+      <div class="logo-top">
+        <span>BENZ</span>
+        <span class="smiley-badge">:)</span>
+      </div>
+      <div class="logo-bottom">
+        <div class="coral-block"></div>
+        <div class="logo-word-wrap">
+          <div class="logo-paintly">
+            <span>paintly</span>
+            <svg class="flower-icon" viewBox="0 0 64 64" fill="none">
+              <path d="M32 10C35 4 41 6 39 13C45 11 49 17 42 21C47 26 42 32 36 27C35 34 28 34 28 27C22 31 17 25 23 20C17 16 21 10 27 13C26 6 30 5 32 10Z" fill="#FFD13B"/>
+              <circle cx="32" cy="19" r="3.5" fill="#F5F3EE"/>
+              <path d="M32 29C32 36 25 38 26 43C27 47 35 46 34 42C33 39 27 41 28 47C29 53 35 55 32 60" stroke="#78B856" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="logo-sub">gallery</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-info">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>Open for Commission • เปิดรับคิวงานวาด</span>
+      </div>
+      <p>รวมผลงานภาพวาด Digital Art ของขวัญวันสำคัญ งานพิมพ์จริง และงานวาดอิสระ เลือกดูตัวอย่างชิ้นงานได้จากแกลอรี่ด้านล่าง</p>
+      <div class="social-links">
+        <a href="https://instagram.com/2024.beapaint/" target="_blank" class="btn-link">Instagram</a>
+        <a href="https://facebook.com/BENZpaintly" target="_blank" class="btn-link">Facebook</a>
+        <a href="#contact" onclick="alert('สามารถใส่ลิงก์ LINE OA หรือหน้าต่างเรทราคาตรงนี้ได้เลยครับ')" class="btn-link primary">ทักแชทสั่งวาด / เช็กคิว</a>
+      </div>
     </div>
   </header>
 
-  <!-- 2. ปุ่มกรองหมวดหมู่ตามชื่อไฟล์ที่ออกแบบไว้ -->
-  <div class="filter-bar">
-    <button class="filter-btn active" onclick="filterArt('ALL', this)">ทั้งหมด</button>
-    <button class="filter-btn" onclick="filterArt('CMS_Standard', this)">คอมมิชชัน 1-2 คน (Standard)</button>
-    <button class="filter-btn" onclick="filterArt('CMS_Plus', this)">คอมมิชชัน 3+ คน / เพิ่มรายละเอียด (Plus)</button>
-    <button class="filter-btn" onclick="filterArt('Personal', this)">งานวาดอิสระ (Personal)</button>
-  </div>
+  <!-- 2. แถบปุ่มกรองหมวดหมู่ + Dropdown โอกาสสำคัญ -->
+  <section class="controls-section">
+    <div class="filter-bar">
+      <button class="filter-btn active" id="btnPreview" onclick="filterArt('CATEGORY', 'Preview', this)">พรีวิวชิ้นงานจริง (Preview)</button>
+      <button class="filter-btn" onclick="filterArt('CATEGORY', 'CMS_Standard', this)">คอมมิชชัน 1-2 คน (Standard)</button>
+      <button class="filter-btn" onclick="filterArt('CATEGORY', 'CMS_Plus', this)">คอมมิชชัน 3+ คน/เพิ่มพร็อพ (Plus)</button>
+      <button class="filter-btn" id="btnAll" onclick="filterArt('ALL', 'ALL', this)">ทั้งหมด</button>
+      <button class="filter-btn" onclick="filterArt('CATEGORY', 'Fanart', this)">แฟนอาร์ตศิลปิน (Fanart)</button>
+      <button class="filter-btn" onclick="filterArt('CATEGORY', 'Personal', this)">งานวาดอิสระ (Personal)</button>
 
-  <!-- 3. พื้นที่แสดงการ์ดรูปภาพ (JavaScript จะนำรูปมาเติมตรงนี้) -->
+      <select id="occasionDropdown" class="occasion-select" onchange="filterByOccasion(this)">
+        <option value="">💡 ไอเดียตามโอกาสสำคัญ</option>
+        <option value="BD">🎂 วันเกิด (Birthday)</option>
+        <option value="Grad">🎓 รับปริญญา / จบการศึกษา</option>
+        <option value="Rank">🎖️ ประดับยศ / เลื่อนตำแหน่ง</option>
+        <option value="Retire">💐 ที่ระลึกเกษียณ / ย้ายงาน</option>
+        <option value="Love">💍 วันครบรอบ / วันแต่งงาน</option>
+      </select>
+    </div>
+    <span class="item-count" id="itemCount">กำลังโหลดผลงาน...</span>
+  </section>
+
+  <!-- 3. พื้นที่แสดงแกลอรี่รูปภาพ -->
   <main class="gallery-container" id="gallery"></main>
 
-  <!-- 4. หน้าต่างขยายดูภาพเต็มจอเมื่อคลิกที่รูป -->
+  <!-- 4. หน้าต่างขยายดูภาพเต็มจอ -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <span class="close-btn">&times;</span>
-    <img id="lightbox-img" src="" alt="">
-    <div class="lightbox-caption">
-      <h3 id="lightbox-title"></h3>
-      <p id="lightbox-desc" style="color: #aaa; font-size: 0.9rem; margin-top: 5px;"></p>
+    <button class="close-btn" onclick="closeLightbox()">&times;</button>
+    <div class="lightbox-box" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-caption">
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </div>
     </div>
   </div>
 
+  <footer>
+    © BENZ paintly gallery • อัปเดตผลงานอัตโนมัติจาก Google Drive
+  </footer>
+
   <script>
-    // ==========================================
-    // จุดเชื่อมต่อ Google Apps Script API
-    // (เมื่อทำ Step 2 เสร็จ ให้นำ URL มาวางในเครื่องหมายคำพูดด้านล่างนี้)
-    // ==========================================
-    const API_URL = ''; 
-
-    // ข้อมูลจำลองสำหรับทดสอบหน้าเว็บก่อนเชื่อม Google Drive จริง
-    const mockArtworks = [
-      {
-        category: 'CMS_Standard',
-        title: 'คู่รักในชุดวิวาห์',
-        description: 'ภาพวาดดิจิทัลพอร์ตเทรตคู่ ขนาด A4 (เรทปกติ 1-2 คน)',
-        url: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600'
-      },
-      {
-        category: 'CMS_Plus',
-        title: 'ครอบครัวสุขสันต์พร้อมน้องหมา',
-        description: 'วาด 4 คน + สัตว์เลี้ยง 1 ตัว พร้อมฉากสวนหลังบ้าน',
-        url: 'https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=600'
-      },
-      {
-        category: 'Personal',
-        title: 'แสงยามเย็นริมหน้าต่าง',
-        description: 'งานวาดฝึกแสงเงาส่วนตัว #digitalart',
-        url: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600'
-      }
-    ];
-
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwnNigZR58iyr86kPuJdfyv179S0IuSU9uUvWADYFyi7BFJTsjA6DrJ3RIR661Al2yG/exec';
     let allArtworks = [];
 
-    // ฟังก์ชันเริ่มต้นโหลดข้อมูล
-    async function initGallery() {
-      if (API_URL) {
-        try {
-          const response = await fetch(API_URL);
-          allArtworks = await response.json();
-        } catch (error) {
-          console.error('ดึงข้อมูลไม่สำเร็จ:', error);
-          allArtworks = mockArtworks;
+    const CATEGORY_INFO = {
+      'CMS_Standard': { label: 'Standard • 1-2 คน', cls: 'badge-standard' },
+      'CMS_Plus': { label: 'Plus • 3+ คน/เพิ่มพร็อพ', cls: 'badge-plus' },
+      'Preview': { label: 'Product Preview • ชิ้นงานจริง', cls: 'badge-preview' },
+      'Fanart': { label: 'Fanart • แฟนอาร์ต', cls: 'badge-fanart' },
+      'Personal': { label: 'Personal • งานวาดอิสระ', cls: 'badge-personal' }
+    };
+
+    const OCCASION_LABELS = {
+      'BD': '🎂 วันเกิด',
+      'Grad': '🎓 รับปริญญา',
+      'Rank': '🎖️ ประดับยศ',
+      'Retire': '💐 เกษียณ/ย้ายงาน',
+      'Love': '💍 ครบรอบ/แต่งงาน'
+    };
+
+    async function fetchGallery() {
+      const grid = document.getElementById('gallery');
+      const countEl = document.getElementById('itemCount');
+      try {
+        const response = await fetch(API_URL);
+        allArtworks = await response.json();
+        // เปิดหน้าเว็บมาให้แสดงหมวด Preview เป็น First Impression ทันที
+        filterArt('CATEGORY', 'Preview', document.getElementById('btnPreview'));
+      } catch (error) {
+        console.error('Error:', error);
+        if (countEl) countEl.textContent = '';
+        if (grid) {
+          grid.innerHTML = '<p style="text-align:center; width:100%;">โหลดข้อมูลไม่สำเร็จ กรุณารีเฟรชหน้าเว็บอีกครั้งค่ะ</p>';
         }
-      } else {
-        // ใช้ข้อมูลจำลองถ้ายังไม่ได้ใส่ API_URL
-        allArtworks = mockArtworks;
       }
-      renderGallery(allArtworks);
     }
 
-    // ฟังก์ชันสร้างการ์ดรูปภาพลงหน้าเว็บ
     function renderGallery(items) {
-      const gallery = document.getElementById('gallery');
-      gallery.innerHTML = '';
+      const grid = document.getElementById('gallery');
+      const countEl = document.getElementById('itemCount');
+      if (!grid) return;
 
-      items.forEach(art => {
-        // กำหนดป้ายกำกับ (Badge) ตามหมวดหมู่
-        let badgeText = 'Personal Work';
-        let badgeClass = 'badge-personal';
-        if (art.category === 'CMS_Standard') {
-          badgeText = 'Commission • 1-2 คน';
-          badgeClass = 'badge-standard';
-        } else if (art.category === 'CMS_Plus') {
-          badgeText = 'Commission • 3+ คน / เพิ่มพร็อพ';
-          badgeClass = 'badge-plus';
-        }
+      if (countEl) {
+        countEl.textContent = `แสดง ${items ? items.length : 0} ผลงาน`;
+      }
 
-        const card = document.createElement('div');
-        card.className = 'art-card';
-        card.onclick = () => openLightbox(art);
-        card.innerHTML = `
-          <div class="art-frame">
-            <img src="${art.url}" alt="${art.title}" loading="lazy">
-          </div>
-          <div class="art-details">
-            <span class="badge ${badgeClass}">${badgeText}</span>
-            <div class="art-title">${art.title}</div>
-            <div class="art-desc">${art.description}</div>
+      if (!items || items.length === 0) {
+        grid.innerHTML = '<p style="text-align:center; width:100%; padding: 40px 0; color: #666;">ยังไม่มีผลงานในหมวดหมู่นี้ค่ะ 🎨</p>';
+        return;
+      }
+
+      grid.innerHTML = items.map(art => {
+        const cat = CATEGORY_INFO[art.category] || { label: art.category, cls: 'badge-personal' };
+        const occLabel = art.occasion && OCCASION_LABELS[art.occasion]
+          ? `<span class="badge badge-occasion">${OCCASION_LABELS[art.occasion]}</span>`
+          : '';
+
+        return `
+          <div class="art-card" onclick="openLightboxById('${art.id}')">
+            <div class="art-frame">
+              <img src="${art.url}" alt="${art.title}" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.retried){this.dataset.retried=true; setTimeout(()=>{this.src=this.src;}, 1500);}">
+            </div>
+            <div class="art-details">
+              <div class="badge-group">
+                <span class="badge ${cat.cls}">${cat.label}</span>
+                ${occLabel}
+              </div>
+              <h3 class="art-title">${art.title}</h3>
+              ${art.description ? `<p class="art-desc">${art.description}</p>` : ''}
+            </div>
           </div>
         `;
-        gallery.appendChild(card);
-      });
+      }).join('');
     }
 
-    // ฟังก์ชันกรองหมวดหมู่เมื่อกดปุ่ม
-    function filterArt(category, btnElement) {
+    function filterArt(filterType, value, btnElement) {
       document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-      btnElement.classList.add('active');
+      const dropdown = document.getElementById('occasionDropdown');
+      if (dropdown) {
+        dropdown.value = "";
+        dropdown.classList.remove('active');
+      }
 
-      if (category === 'ALL') {
+      if (btnElement) {
+        btnElement.classList.add('active');
+      }
+
+      if (filterType === 'ALL') {
         renderGallery(allArtworks);
-      } else {
-        const filtered = allArtworks.filter(art => art.category === category);
+      } else if (filterType === 'CATEGORY') {
+        const filtered = allArtworks.filter(art => art.category && art.category.trim() === value);
         renderGallery(filtered);
       }
     }
 
-    // ฟังก์ชันเปิด/ปิดหน้าต่างขยายภาพ
-    function openLightbox(art) {
+    function filterByOccasion(selectElement) {
+      const value = selectElement.value;
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+
+      if (!value) {
+        selectElement.classList.remove('active');
+        const allBtn = document.getElementById('btnAll');
+        if (allBtn) allBtn.classList.add('active');
+        renderGallery(allArtworks);
+        return;
+      }
+
+      selectElement.classList.add('active');
+      const filtered = allArtworks.filter(art => art.occasion && art.occasion.trim() === value);
+      renderGallery(filtered);
+    }
+
+    function openLightboxById(id) {
+      const art = allArtworks.find(item => item.id === id);
+      if (!art) return;
       document.getElementById('lightbox-img').src = art.url;
-      document.getElementById('lightbox-title').innerText = art.title;
-      document.getElementById('lightbox-desc').innerText = art.description;
+      document.getElementById('lightbox-title').textContent = art.title;
+      document.getElementById('lightbox-desc').textContent = art.description || '';
       document.getElementById('lightbox').classList.add('open');
     }
 
     function closeLightbox() {
       document.getElementById('lightbox').classList.remove('open');
+      document.getElementById('lightbox-img').src = '';
     }
 
-    initGallery();
+    fetchGallery();
   </script>
 </body>
 </html>
