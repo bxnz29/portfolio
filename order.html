@@ -1,0 +1,2659 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ประเมินราคา & ใบสั่งงาน | BENZ paintly gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================
+       THEME VARIABLES — ชุดสีและสัดส่วนให้เข้ากับหน้า index.html
+       (BENZ paintly gallery: ครีม #F5F3EE + เหลืองป๊อป + เขียว #78B856 + แดง #FF5D5D)
+       ===================================================== */
+    :root {
+      --bg-cream: #F5F3EE;
+      --bg-dot: #E2DDD1;
+      --card-white: #FFFDF8;
+      --tile-cream: #F3EDE0;
+      --tile-hover: #ECE3CE;
+      --tile-locked: #EDEAE3;
+      --ink-black: #2E2620;
+      --text-muted: #665D54;
+      --border-line: #2E2620;
+      --pop-yellow: #F7DA73;
+      --pop-yellow-soft: #FCEBA8;
+      --pop-yellow-deep: #E5BA3B;
+      --leaf-green: #78B856;
+      --leaf-green-bg: #E6F4DC;
+      --leaf-green-ink: #2E6418;
+      --primary-coral: #FF5D5D;
+      --primary-coral-dark: #D93B3B;
+      --sky-soft: #DCF2FF;
+      --sky-ink: #0B4A6F;
+      --quote-bg: #FFF0BE;
+      --quote-ink: #724F00;
+      --none-bg: #ECE8DF;
+      --none-ink: #6D655B;
+      --radius-tile: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+      color: var(--ink-black);
+      min-height: 100vh;
+      padding: 20px 16px 145px;
+      line-height: 1.55;
+      font-size: 1rem;
+    }
+
+    .page-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--leaf-green);
+      outline-offset: 2px;
+    }
+
+    /* ================= TOP BAR & HEADER ================= */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--ink-black);
+      background: var(--card-white);
+      border: 2px solid var(--border-line);
+      border-radius: 99px;
+      padding: 8px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      box-shadow: 3px 3px 0px var(--border-line);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .back-link:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--border-line);
+    }
+
+    .brand-logo {
+  display: inline-flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+.brand-logo,
+.brand-logo:visited,
+.brand-logo:hover,
+.brand-logo:active,
+.brand-mini,
+.brand-mini:visited,
+.brand-mini:hover,
+.brand-mini:active {
+  color: #141414; /* ← แก้สีตัวอักษรโลโก้จากตรงนี้จุดเดียวได้เลย */
+  text-decoration: none;
+}
+
+.logo-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 2.1rem;
+  line-height: 0.9;
+  letter-spacing: -1px;
+}
+
+.smiley-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--ink-black);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.logo-bottom {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.coral-block {
+  width: 26px;
+  height: 54px;
+  background-color: var(--primary-coral); /* แก้จาก --pop-coral เพราะใน order.html ใช้ชื่อนี้ค่ะ */
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.logo-word-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-paintly {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 2.35rem;
+  line-height: 0.92;
+  letter-spacing: -1.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.flower-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.logo-sub {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 6px;
+  color: var(--ink-black);
+  margin-top: 4px;
+  padding-left: 14px;
+}
+
+    .page-intro {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-white);
+      border: 2px solid var(--border-line);
+      border-radius: 99px;
+      padding: 6px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      box-shadow: 2px 2px 0px var(--border-line);
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--leaf-green);
+      border-radius: 50%;
+      border: 1.5px solid var(--ink-black);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .page-intro h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      line-height: 1.3;
+    }
+
+    .page-intro p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ================= FOLDER TABS (สไตล์แท็บแฟ้มด้านบน) ================= */
+    .closet-wrap {
+      position: relative;
+    }
+
+    .folder-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 0 12px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .folder-tab {
+      appearance: none;
+      border: 2.5px solid var(--border-line);
+      border-bottom: none;
+      background: var(--pop-yellow);
+      color: var(--ink-black);
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.25;
+      padding: 12px 8px 14px;
+      border-radius: 16px 16px 0 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background 0.15s ease, transform 0.15s ease;
+      min-height: 68px;
+      position: relative;
+      text-align: center;
+    }
+
+    .folder-tab .tab-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 253, 248, 0.85);
+      border: 1.5px solid var(--border-line);
+      border-radius: 99px;
+      padding: 0px 9px;
+      line-height: 1.45;
+    }
+
+    .folder-tab:hover:not(.active) {
+      background: var(--pop-yellow-soft);
+      transform: translateY(-2px);
+    }
+
+    .folder-tab.active {
+      background: var(--card-white);
+      padding-bottom: 17px;
+      margin-bottom: -3px;
+      z-index: 5;
+    }
+
+    .folder-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 8px;
+      background: var(--card-white);
+    }
+
+    .folder-tab.active .tab-num {
+      background: var(--leaf-green);
+      color: #FFFFFF;
+    }
+
+    /* ================= MAIN FRAMED PANEL ================= */
+    .closet-frame {
+      background: var(--pop-yellow);
+      border: 2.5px solid var(--border-line);
+      border-radius: 24px;
+      padding: 9px;
+      box-shadow: 6px 6px 0px var(--border-line);
+      position: relative;
+      z-index: 2;
+    }
+
+    .closet-inner {
+      background: var(--card-white);
+      border: 2px solid var(--border-line);
+      border-radius: 18px;
+      padding: 22px 20px;
+      position: relative;
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadePop 0.2s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fadePop {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      line-height: 1.3;
+    }
+
+    .section-head .hint {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 2px dashed #DCD4C0;
+      margin: 22px 0 18px;
+    }
+
+    /* ================= ITEM CARD GRID ================= */
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .item-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .item-grid.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .item-card {
+      appearance: none;
+      width: 100%;
+      background: var(--tile-cream);
+      border: 2.5px solid #DFD7C5;
+      border-radius: var(--radius-tile);
+      padding: 16px 12px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 7px;
+      font-family: 'Prompt', sans-serif;
+      color: var(--ink-black);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.12s ease;
+      position: relative;
+      min-height: 132px;
+    }
+
+    .item-card:hover:not(.locked) {
+      background: var(--tile-hover);
+      transform: translateY(-2px);
+    }
+
+    .item-card.selected {
+      background: #FFFDF8;
+      border-color: var(--leaf-green);
+      box-shadow: 0 0 0 2px rgba(120, 184, 86, 0.25), 0 3px 0 rgba(120, 184, 86, 0.35);
+    }
+
+    .item-card.quote-selected {
+      background: #FFFDF8;
+      border-color: var(--pop-yellow-deep);
+      box-shadow: 0 0 0 2px rgba(229, 186, 59, 0.25), 0 3px 0 rgba(229, 186, 59, 0.35);
+    }
+
+    .item-card.locked-clickable {
+      background: var(--tile-locked);
+      border-style: dashed;
+      border-color: #B4AC9E;
+      opacity: 0.92;
+      cursor: pointer;
+    }
+
+    .item-icon {
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .item-icon svg {
+      width: 54px;
+      height: 54px;
+      display: block;
+    }
+
+    .item-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink-black);
+    }
+
+    .item-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .item-price {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .item-price .coin-dot {
+      width: 17px;
+      height: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .item-price.free {
+      color: var(--leaf-green-ink);
+    }
+
+    .item-price.quote {
+      color: var(--quote-ink);
+      font-size: 0.88rem;
+    }
+
+    .check-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--leaf-green);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--border-line);
+    }
+
+    .item-card.selected .check-badge {
+      display: flex;
+    }
+
+    .item-card.quote-selected .check-badge {
+      display: flex;
+      background: var(--pop-yellow);
+      color: var(--ink-black);
+    }
+
+    /* ================= STEPPER ================= */
+    .stepper-row {
+      background: var(--tile-cream);
+      border: 2px solid var(--border-line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stepper-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .stepper-info .item-icon {
+      width: 46px;
+      height: 46px;
+    }
+
+    .stepper-info .item-icon svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .stepper-info strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .stepper-info span {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .stepper-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-white);
+      border: 2px solid var(--border-line);
+      border-radius: 99px;
+      padding: 4px;
+    }
+
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--border-line);
+      background: var(--pop-yellow);
+      color: var(--ink-black);
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: background 0.12s ease, transform 0.1s ease;
+    }
+
+    .step-btn:hover:not(:disabled) {
+      background: var(--pop-yellow-soft);
+      transform: scale(1.06);
+    }
+
+    .step-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .step-val {
+      min-width: 32px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .note-box {
+      background: #FFF9E6;
+      border: 1.5px dashed #C7A436;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: #554312;
+      margin-top: 14px;
+      line-height: 1.55;
+    }
+
+    .shipping-lock-banner {
+      background: var(--tile-locked);
+      border: 2px dashed #ABA396;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.55;
+    }
+
+    /* ================= CONNECTOR PEGS (เสาเชื่อม 2 ข้าง) ================= */
+    .connector-pegs {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 58px;
+      height: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .connector-peg {
+      width: 16px;
+      height: 24px;
+      margin-top: -3px;
+      background: var(--pop-yellow);
+      border-left: 2.5px solid var(--border-line);
+      border-right: 2.5px solid var(--border-line);
+    }
+
+    /* ================= BOTTOM SUMMARY: "ออเดอร์ของฉัน" (ขยายลงด้านล่างตามจริง ไม่เลื่อนแนวนอน) ================= */
+    .bottom-shelf-frame {
+      background: var(--pop-yellow);
+      border: 2.5px solid var(--border-line);
+      border-radius: 24px;
+      padding: 9px;
+      box-shadow: 6px 6px 0px var(--border-line);
+    }
+
+    .bottom-shelf-inner {
+      background: var(--card-white);
+      border: 2px solid var(--border-line);
+      border-radius: 18px;
+      padding: 18px 18px 20px;
+    }
+
+    .shelf-header {
+      text-align: center;
+      border-bottom: 2px dashed #DCD4C0;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .shelf-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink-black);
+    }
+
+    .shelf-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .summary-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .summary-group {
+      background: #FAF6EC;
+      border: 2px solid #E2D9C5;
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .summary-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .summary-group-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-group-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--pop-yellow);
+      border: 1.5px solid var(--border-line);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .summary-edit-link {
+      appearance: none;
+      background: var(--card-white);
+      border: 1.5px solid var(--border-line);
+      border-radius: 99px;
+      padding: 3px 11px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-black);
+      cursor: pointer;
+    }
+
+    .summary-edit-link:hover {
+      background: var(--pop-yellow-soft);
+    }
+
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .summary-row {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--card-white);
+      border: 2px solid #DCD4C0;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      font-family: 'Prompt', sans-serif;
+      color: var(--ink-black);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .summary-row:hover {
+      border-color: var(--border-line);
+      transform: translateY(-1px);
+    }
+
+    .summary-row.state-active {
+      border-color: var(--leaf-green);
+      background: #FFFDF8;
+    }
+
+    .summary-row.state-free {
+      border-color: var(--leaf-green);
+      background: #FFFDF8;
+    }
+
+    .summary-row.state-quote {
+      border-color: var(--pop-yellow-deep);
+      background: #FFFDF4;
+    }
+
+    .summary-row.state-none {
+      background: #F1EEE7;
+      border-style: dashed;
+      border-color: #C7BFB0;
+    }
+
+    .summary-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .summary-row-ico {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .summary-row-ico svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .summary-row-text {
+      min-width: 0;
+    }
+
+    .summary-row-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      line-height: 1.3;
+    }
+
+    .summary-row.state-none .summary-row-name {
+      color: #5D564E;
+      font-weight: 600;
+    }
+
+    .summary-row-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .summary-badge {
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border-line);
+      white-space: nowrap;
+      line-height: 1.35;
+    }
+
+    .summary-badge.badge-price {
+      background: var(--pop-yellow-soft);
+      color: var(--ink-black);
+    }
+
+    .summary-badge.badge-free {
+      background: var(--leaf-green-bg);
+      border-color: var(--leaf-green);
+      color: var(--leaf-green-ink);
+    }
+
+    .summary-badge.badge-quote {
+      background: var(--quote-bg);
+      border-color: #C79B1E;
+      color: var(--quote-ink);
+    }
+
+    .summary-badge.badge-none {
+      background: var(--none-bg);
+      border-color: #BFB6A7;
+      color: var(--none-ink);
+      font-weight: 600;
+    }
+
+    .shelf-total-bar {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--pop-yellow-soft);
+      border: 2px solid var(--border-line);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .shelf-total-bar .label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-black);
+    }
+
+    .shelf-total-bar .amount {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary-coral-dark);
+    }
+
+    /* ================= ORDER FORM (TAB 4) ================= */
+    .receipt-box {
+      background: #FFFDF8;
+      border: 2px solid var(--border-line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 3px 3px 0px #E6DEC8;
+    }
+
+    .receipt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px dashed #C7BDAA;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .receipt-head strong {
+      font-size: 1.05rem;
+    }
+
+    .receipt-edit-btn {
+      background: var(--tile-cream);
+      border: 1.5px solid var(--border-line);
+      border-radius: 99px;
+      padding: 5px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: 'Prompt', sans-serif;
+      cursor: pointer;
+    }
+
+    .receipt-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.94rem;
+    }
+
+    .receipt-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .receipt-line .lbl {
+      color: var(--text-muted);
+    }
+
+    .receipt-line .val {
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .receipt-total {
+      border-top: 2px dashed #C7BDAA;
+      margin-top: 10px;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.06rem;
+      flex-wrap: wrap;
+    }
+
+    .receipt-total .total-num {
+      color: var(--primary-coral-dark);
+      font-size: 1.35rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-black);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1rem; /* 16px ป้องกันมือถือ iOS ซูมเข้าอัตโนมัติ */
+      padding: 11px 13px;
+      border: 2px solid var(--border-line);
+      border-radius: 12px;
+      background: #FFFDF8;
+      color: var(--ink-black);
+      transition: box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--leaf-green);
+      box-shadow: 0 0 0 3px rgba(120, 184, 86, 0.22);
+      outline: none;
+    }
+
+    .form-field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .shipping-form-box {
+      background: var(--sky-soft);
+      border: 2px solid var(--border-line);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .shipping-form-box.show {
+      display: block;
+    }
+
+    .shipping-form-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--sky-ink);
+      margin-bottom: 10px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-pop {
+      appearance: none;
+      border: 2px solid var(--border-line);
+      border-radius: 14px;
+      padding: 12px 16px;
+      min-height: 48px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      box-shadow: 3px 3px 0px var(--border-line);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      text-align: center;
+    }
+
+    .btn-pop:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--border-line);
+    }
+
+    .btn-pop:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px var(--border-line);
+    }
+
+    .btn-coral {
+      background: var(--primary-coral);
+      color: #FFFFFF;
+    }
+
+    .btn-yellow {
+      background: var(--pop-yellow);
+      color: var(--ink-black);
+    }
+
+    .btn-green {
+      background: var(--leaf-green);
+      color: #FFFFFF;
+    }
+
+    .btn-white {
+      background: var(--card-white);
+      color: var(--ink-black);
+    }
+
+    /* ================= STICKY SUMMARY BAR ด้านล่าง ================= */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      padding: 12px 16px;
+      background: rgba(245, 243, 238, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 2.5px solid var(--border-line);
+      box-shadow: 0 -4px 16px rgba(46, 38, 32, 0.08);
+    }
+
+    .sticky-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .price-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .price-main {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .price-amount {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      line-height: 1.15;
+    }
+
+    .quote-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--pop-yellow);
+      border: 1.5px solid var(--border-line);
+      border-radius: 99px;
+      padding: 1px 8px;
+      color: var(--ink-black);
+      display: none;
+    }
+
+    .quote-pill.show {
+      display: inline-block;
+    }
+
+    .price-breakdown {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .sticky-cta {
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 12px 20px;
+      border-radius: 99px;
+      font-size: 0.96rem;
+      min-height: 48px;
+    }
+
+    /* ================= TOAST & MODAL ================= */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--ink-black);
+      color: #FFFDF8;
+      padding: 11px 20px;
+      border-radius: 99px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .mini-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(46, 38, 32, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .mini-modal.open {
+      display: flex;
+    }
+
+    .mini-modal-box {
+      background: var(--card-white);
+      border: 2.5px solid var(--border-line);
+      border-radius: 20px;
+      box-shadow: 6px 6px 0px var(--border-line);
+      max-width: 520px;
+      width: 100%;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .mini-modal-box h3 {
+      font-size: 1.18rem;
+      margin-bottom: 6px;
+    }
+
+    .mini-modal-box p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .copy-preview {
+      width: 100%;
+      min-height: 210px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      padding: 12px;
+      border: 2px solid var(--border-line);
+      border-radius: 12px;
+      background: var(--tile-cream);
+      color: var(--ink-black);
+      margin-bottom: 14px;
+      resize: vertical;
+    }
+
+    .chat-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .site-note {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 20px;
+      line-height: 1.5;
+    }
+
+    /* ================= MOBILE RESPONSIVE (ขยายใหญ่ อ่านง่ายบนมือถือ) ================= */
+    @media (max-width: 640px) {
+      body {
+        padding: 16px 12px 150px;
+      }
+
+      .page-intro h1 {
+        font-size: 1.48rem;
+      }
+
+      .page-intro p {
+        font-size: 0.95rem;
+      }
+
+      /* บนมือถือเปลี่ยนแท็บด้านบนเป็น 2×2 ปุ่มใหญ่ อ่านง่าย ไม่เบียดกัน */
+      .folder-tabs {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        padding: 0;
+        margin-bottom: 12px;
+      }
+
+      .folder-tab {
+        border-bottom: 2.5px solid var(--border-line);
+        border-radius: 16px;
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 10px 12px;
+        min-height: 54px;
+        gap: 8px;
+        font-size: 0.92rem;
+        box-shadow: 3px 3px 0px var(--border-line);
+        text-align: left;
+      }
+
+      .folder-tab br {
+        display: none;
+      }
+
+      .folder-tab.active {
+        padding-bottom: 10px;
+        margin-bottom: 0;
+        background: var(--card-white);
+        border-color: var(--leaf-green);
+        box-shadow: 0 0 0 2px rgba(120, 184, 86, 0.25), 3px 3px 0px var(--border-line);
+      }
+
+      .folder-tab.active::after {
+        display: none;
+      }
+
+      .closet-frame,
+      .bottom-shelf-frame {
+        padding: 7px;
+        border-radius: 20px;
+      }
+
+      .closet-inner,
+      .bottom-shelf-inner {
+        padding: 16px 12px;
+        border-radius: 14px;
+      }
+
+      .item-grid,
+      .item-grid.cols-3 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      /* แพ็กเกจหลักและวิธีจัดส่งเรียงแถวละ 1 การ์ดแนวนอนบนมือถือ จะได้อ่านรายละเอียดสบายตา */
+      .item-grid.cols-2 {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .item-grid.cols-2 .item-card {
+        flex-direction: row;
+        text-align: left;
+        min-height: auto;
+        padding: 14px 40px 14px 14px;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .item-grid.cols-2 .item-card .card-body {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .item-grid.cols-2 .item-card .item-price {
+        margin-top: 4px;
+        justify-content: flex-start;
+      }
+
+      .item-card {
+        padding: 14px 8px 12px;
+        min-height: 128px;
+      }
+
+      .item-name {
+        font-size: 0.94rem;
+      }
+
+      .item-sub {
+        font-size: 0.82rem;
+      }
+
+      .stepper-row {
+        padding: 12px;
+      }
+
+      .connector-pegs {
+        padding: 0 36px;
+      }
+
+      .summary-group {
+        padding: 10px;
+      }
+
+      .summary-row {
+        padding: 10px;
+        align-items: flex-start;
+      }
+
+      .summary-row-right {
+        display: flex;
+        align-items: center;
+      }
+
+      .summary-badge {
+        font-size: 0.8rem;
+        padding: 4px 10px;
+      }
+
+      .form-grid,
+      .action-row,
+      .chat-links {
+        grid-template-columns: 1fr;
+      }
+
+      .sticky-bar {
+        padding: 10px 12px;
+      }
+
+      .price-amount {
+        font-size: 1.38rem;
+      }
+
+      .sticky-cta {
+        padding: 11px 15px;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .summary-row {
+        flex-wrap: wrap;
+      }
+
+      .summary-badge {
+        margin-left: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrap">
+    <!-- แถบด้านบน: ปุ่มกลับแกลอรี่ + โลโก้ BENZ paintly gallery -->
+    <div class="top-bar">
+      <a href="index.html" class="back-link">← กลับหน้าแกลอรี่</a>
+      <a href="index.html" class="brand-mini" aria-label="BENZ paintly gallery">
+        <a href="index.html" class="brand-mini" aria-label="BENZ paintly gallery">
+  <div class="brand-logo">
+    <div class="logo-top">
+      <span>BENZ</span>
+      <span class="smiley-badge">:)</span>
+    </div>
+    <div class="logo-bottom">
+      <div class="coral-block"></div>
+      <div class="logo-word-wrap">
+        <div class="logo-paintly">
+          <span>paintly</span>
+          <svg class="flower-icon" viewBox="0 0 64 64" fill="none">
+            <path d="M32 10C35 4 41 6 39 13C45 11 49 17 42 21C47 26 42 32 36 27C35 34 28 34 28 27C22 31 17 25 23 20C17 16 21 10 27 13C26 6 30 5 32 10Z" fill="#FFD13B"/>
+            <circle cx="32" cy="19" r="3.5" fill="#F5F3EE"/>
+            <path d="M32 29C32 36 25 38 26 43C27 47 35 46 34 42C33 39 27 41 28 47C29 53 35 55 32 60" stroke="#78B856" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="logo-sub">gallery</div>
+      </div>
+    </div>
+  </div>
+</a>
+      </a>
+    </div>
+
+    <div class="page-intro">
+      <div class="status-pill"><span class="status-dot"></span> กดเช็กราคาเริ่มต้นได้ฟรี ไม่มีข้อผูกมัด</div>
+      <h1>ประเมินราคา & ใบสั่งงานวาด</h1>
+      <p>เลือกสเปกงานด้านบน แล้วดูสรุปทุกรายการได้ที่กล่อง “ออเดอร์ของฉัน” ด้านล่างเลยค่ะ</p>
+    </div>
+
+    <!-- ================= กล่องหลัก ================= -->
+    <div class="closet-wrap">
+      <div class="folder-tabs" role="tablist" aria-label="ขั้นตอนการสั่งวาด">
+        <button type="button" class="folder-tab active" role="tab" aria-selected="true" data-tab="tab-basic" onclick="switchTab('tab-basic')">
+          <span class="tab-num">1</span>
+          <span>พื้นฐาน &amp;<br>จำนวนคน</span>
+        </button>
+        <button type="button" class="folder-tab" role="tab" aria-selected="false" data-tab="tab-addons" onclick="switchTab('tab-addons')">
+          <span class="tab-num">2</span>
+          <span>ตกแต่ง<br>เพิ่มเติม</span>
+        </button>
+        <button type="button" class="folder-tab" role="tab" aria-selected="false" data-tab="tab-output" onclick="switchTab('tab-output')">
+          <span class="tab-num">3</span>
+          <span>กรอบรูป &amp;<br>จัดส่ง</span>
+        </button>
+        <button type="button" class="folder-tab" role="tab" aria-selected="false" data-tab="tab-order" onclick="switchTab('tab-order')">
+          <span class="tab-num">4</span>
+          <span>สรุป<br>ใบสั่งงาน</span>
+        </button>
+      </div>
+
+      <div class="closet-frame">
+        <div class="closet-inner">
+
+          <!-- ========== TAB 1: พื้นฐาน & จำนวนคน ========== -->
+          <section class="tab-pane active" id="tab-basic" role="tabpanel">
+            <div class="section-head">
+              <h2>เลือกแพ็กเกจหลัก (วาดเหมา 1–2 คน)</h2>
+              <span class="hint">เลือกได้ 1 แบบ</span>
+            </div>
+            <div class="item-grid cols-2" id="baseGrid"></div>
+
+            <hr class="section-divider" />
+
+            <div class="section-head">
+              <h2>จำนวนคนในภาพ</h2>
+              <span class="hint">1–2 คนราคาปกติ • คนที่ 3 ขึ้นไป +20 บ./คน</span>
+            </div>
+            <div class="item-grid" id="peopleQuickGrid"></div>
+
+            <div class="stepper-row">
+              <div class="stepper-info">
+                <div class="item-icon" id="stepperPeopleIcon"></div>
+                <div>
+                  <strong id="peopleLabelText">จำนวน 1 คน (เรทเหมา 1–2 คน)</strong>
+                  <span id="peopleSubText">ถ้ามากกว่า 4 คน กดปุ่ม + เพิ่มตรงนี้ได้เลยค่ะ</span>
+                </div>
+              </div>
+              <div class="stepper-ctrl">
+                <button type="button" class="step-btn" id="peopleMinus" onclick="changePeople(-1)" aria-label="ลดจำนวนคน">−</button>
+                <span class="step-val" id="peopleCountVal">1</span>
+                <button type="button" class="step-btn" id="peoplePlus" onclick="changePeople(1)" aria-label="เพิ่มจำนวนคน">+</button>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <strong>หมายเหตุเรทเหมา:</strong> 1–2 คนคิดราคาเหมาปกติ ไม่แยกหัว–อก / ครึ่งตัว / เต็มตัว จัดองค์ประกอบให้เหมาะกับรูปต้นฉบับค่ะ หากเพิ่มคนตั้งแต่ <strong>คนที่ 3 เป็นต้นไป</strong> จะบวกเพิ่มคนละ +20 บ. (หากเป็นชุดรายละเอียดพิเศษมาก แจ้งในแท็บ 2 เพื่อประเมินเพิ่มได้ค่ะ)
+            </div>
+          </section>
+
+          <!-- ========== TAB 2: ตกแต่งเพิ่มเติม ========== -->
+          <section class="tab-pane" id="tab-addons" role="tabpanel">
+            <div class="section-head">
+              <h2>สัตว์เลี้ยงในภาพ</h2>
+              <span class="hint">เริ่มต้น +10 บ./ตัว</span>
+            </div>
+            <div class="stepper-row" style="margin-top:0;">
+              <div class="stepper-info">
+                <div class="item-icon" id="stepperPetIcon"></div>
+                <div>
+                  <strong id="petLabelText">ไม่ได้เลือกสัตว์เลี้ยง</strong>
+                  <span>น้องหมา น้องแมว หรือสัตว์เลี้ยงตัวเล็ก (+10 บ./ตัว)</span>
+                </div>
+              </div>
+              <div class="stepper-ctrl">
+                <button type="button" class="step-btn" id="petMinus" onclick="changePets(-1)" aria-label="ลดจำนวนสัตว์เลี้ยง">−</button>
+                <span class="step-val" id="petCountVal">0</span>
+                <button type="button" class="step-btn" id="petPlus" onclick="changePets(1)" aria-label="เพิ่มจำนวนสัตว์เลี้ยง">+</button>
+              </div>
+            </div>
+
+            <hr class="section-divider" />
+
+            <div class="section-head">
+              <h2>พื้นหลัง &amp; รายละเอียดพิเศษ</h2>
+              <span class="hint">กดเลือกได้หลายรายการ</span>
+            </div>
+            <div class="item-grid" id="addonGrid"></div>
+
+            <div class="note-box">
+              พื้นหลังสีพื้น + วาดตกแต่งเล็กน้อย + ข้อความสั้น 1–2 คำ <strong>รวมในราคาแล้วฟรี</strong> ส่วนรายการที่มีป้ายสีเหลือง “ประเมินเพิ่ม” จะไม่ถูกบวกเข้าเลขชั่วคราว แต่จะแนบไปในใบสั่งงานให้คอนเฟิร์มหลังดูรูปต้นฉบับค่ะ
+            </div>
+          </section>
+
+          <!-- ========== TAB 3: กรอบรูป & จัดส่ง ========== -->
+          <section class="tab-pane" id="tab-output" role="tabpanel">
+            <div class="section-head">
+              <h2>รูปแบบรับงาน (ไฟล์ / พิมพ์พร้อมกรอบ)</h2>
+              <span class="hint">เลือกได้ 1 แบบ</span>
+            </div>
+            <div class="item-grid cols-3" id="outputGrid"></div>
+
+            <div id="frameQtyWrap" style="display:none;">
+              <div class="stepper-row">
+                <div class="stepper-info">
+                  <div class="item-icon" id="stepperFrameIcon"></div>
+                  <div>
+                    <strong id="frameQtyLabel">จำนวนกรอบ 1 ชิ้น</strong>
+                    <span id="frameQtySub">กรอบเพิ่มเติมคิดค่ากรอบเพิ่มตามขนาด</span>
+                  </div>
+                </div>
+                <div class="stepper-ctrl">
+                  <button type="button" class="step-btn" id="frameMinus" onclick="changeFrameQty(-1)" aria-label="ลดจำนวนกรอบ">−</button>
+                  <span class="step-val" id="frameQtyVal">1</span>
+                  <button type="button" class="step-btn" id="framePlus" onclick="changeFrameQty(1)" aria-label="เพิ่มจำนวนกรอบ">+</button>
+                </div>
+              </div>
+            </div>
+
+            <hr class="section-divider" />
+
+            <div class="section-head">
+              <h2>วิธีรับสินค้า</h2>
+              <span class="hint">สำหรับงานสั่งพิมพ์พร้อมกรอบ</span>
+            </div>
+
+            <div id="shippingLockedNotice" class="shipping-lock-banner">
+              🔒 ตอนนี้เลือกเป็น <strong>“รับเฉพาะไฟล์ดิจิทัล”</strong> จึงไม่มีค่ากรอบและค่าจัดส่งค่ะ<br/>
+              หากต้องการงานพิมพ์พร้อมกรอบ กดเลือกขนาดกรอบด้านบนเพื่อปลดล็อกช่องทางจัดส่งได้เลย
+            </div>
+
+            <div class="item-grid cols-2" id="shippingGrid" style="display:none;"></div>
+
+            <div class="note-box">
+              <strong>ข้อมูลราคาชั่วคราว:</strong> ราคากรอบรูป (4×6 ถึง A4) และค่าส่ง EMS ในหน้านี้เป็นค่าตัวอย่างสำหรับทดสอบ สามารถแก้ให้ตรงกับต้นทุนจริงได้ง่ายๆ ในส่วน <code>CONFIG</code> ด้านบนสุดของไฟล์ค่ะ
+            </div>
+          </section>
+
+          <!-- ========== TAB 4: สรุปใบสั่งงาน ========== -->
+          <section class="tab-pane" id="tab-order" role="tabpanel">
+            <div class="receipt-box">
+              <div class="receipt-head">
+                <strong>🧾 บิลสรุปรายการที่เลือก</strong>
+                <button type="button" class="receipt-edit-btn" onclick="switchTab('tab-basic')">✎ แก้ไขรายการ</button>
+              </div>
+              <div class="receipt-lines" id="receiptLines"></div>
+              <div class="receipt-total">
+                <span>ราคาประเมินเริ่มต้นประมาณ</span>
+                <span class="total-num" id="receiptTotal">฿90</span>
+              </div>
+              <div style="font-size:0.84rem;color:var(--text-muted);margin-top:6px;">
+                * ราคาสุทธิจะยืนยันอีกครั้งหลังดูรูปต้นฉบับและรายละเอียดบรีฟจริงค่ะ
+              </div>
+            </div>
+
+            <div class="section-head">
+              <h2>กรอกรายละเอียดบรีฟ</h2>
+              <span class="hint">นำไปส่งต่อพร้อมรูปต้นฉบับในแชทได้เลย</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="custName">ชื่อเล่นลูกค้า *</label>
+                <input type="text" id="custName" placeholder="เช่น คุณมายด์ " />
+              </div>
+              <div class="form-field">
+                <label for="custDate">วันที่ต้องการใช้งาน</label>
+                <input type="date" id="custDate" />
+              </div>
+              <div class="form-field">
+                <label for="custChannel">ช่องทางติดต่อกลับ</label>
+                <select id="custChannel">
+                  <option value="Instagram">Instagram</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="LINE">LINE</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="custHandle">ชื่อบัญชี / LINE ID</label>
+                <input type="text" id="custHandle" placeholder="เช่น @my_ig หรือ facebook" />
+              </div>
+              <div class="form-field full">
+                <label for="custOccasion">โอกาสที่ให้ / ข้อความบนภาพ (1–2 คำ)</label>
+                <input type="text" id="custOccasion" placeholder="เช่น วันเกิดแฟน เขียนว่า HBD. / รับปริญญา" />
+              </div>
+              <div class="form-field full">
+                <label for="custBrief">บรีฟเพิ่มเติม (โทนสีพื้น / ท่าทาง / พร็อพ / อื่นๆ)</label>
+                <textarea id="custBrief" placeholder="เช่น อยากได้โทนสีครีม-เหลือง เพิ่มช่อดอกไม้ เพิ่มใบไม้เล็กๆรอบตัว..."></textarea>
+              </div>
+            </div>
+
+            <!-- ส่วนที่อยู่จัดส่ง: โผล่เฉพาะตอนเลือก พิมพ์กรอบ + ส่ง EMS -->
+            <div class="shipping-form-box" id="shippingFormBox">
+              <div class="shipping-form-title">📦 ข้อมูลสำหรับจัดส่ง EMS (ตจว.)</div>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="shipName">ชื่อ–นามสกุลผู้รับ</label>
+                  <input type="text" id="shipName" placeholder="ชื่อผู้รับพัสดุ" />
+                </div>
+                <div class="form-field">
+                  <label for="shipPhone">เบอร์โทรติดต่อ</label>
+                  <input type="tel" id="shipPhone" placeholder="08x-xxx-xxxx" />
+                </div>
+                <div class="form-field full">
+                  <label for="shipAddr">ที่อยู่จัดส่ง + รหัสไปรษณีย์</label>
+                  <textarea id="shipAddr" placeholder="บ้านเลขที่ ถนน ตำบล/แขวง อำเภอ/เขต จังหวัด รหัสไปรษณีย์" style="min-height:74px;"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn-pop btn-coral" onclick="handleCopyOrder()">📋 คัดลอกใบสั่งงานส่งแชท</button>
+              <button type="button" class="btn-pop btn-yellow" onclick="openPreviewModal()">👀 ดูข้อความก่อนส่ง</button>
+            </div>
+
+            <div class="chat-links">
+              <a id="igLinkBtn" href="https://instagram.com/2024.beapaint/" target="_blank" rel="noopener" class="btn-pop btn-white">ทักแชท Instagram ↗</a>
+              <a id="fbLinkBtn" href="https://facebook.com/BENZpaintly" target="_blank" rel="noopener" class="btn-pop btn-white">ทักแชท Facebook ↗</a>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- เสาเชื่อม 2 อัน -->
+      <div class="connector-pegs" aria-hidden="true">
+        <div class="connector-peg"></div>
+        <div class="connector-peg"></div>
+      </div>
+
+      <!-- ================= กล่องสรุปด้านล่าง: ออเดอร์ของฉัน (ดันลงล่างเต็มรายการ ไม่ตัดขอบ) ================= -->
+      <div class="bottom-shelf-frame">
+        <div class="bottom-shelf-inner">
+          <div class="shelf-header">
+            <div class="shelf-title">ออเดอร์ของฉัน</div>
+            <div class="shelf-subtitle">สรุปทุกรายการจากแท็บด้านบน (กดที่แต่ละหัวข้อเพื่อกลับไปแก้ไขได้เลยค่ะ)</div>
+          </div>
+          <div class="summary-groups" id="orderShelf"></div>
+          <div class="shelf-total-bar">
+            <span class="label">ยอดประเมินเริ่มต้นรวมตอนนี้</span>
+            <span class="amount" id="shelfTotalAmount">฿90</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="site-note">
+      BENZ paintly gallery • เช็กคิวงานว่างได้ที่หน้าแกลอรี่หลัก • ราคาอาจปรับตามความละเอียดของรูปต้นฉบับ
+    </p>
+  </div>
+
+  <!-- แถบสรุปราคาลอยด้านล่าง -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="price-summary">
+        <span class="price-label">ราคาประเมินเริ่มต้นประมาณ</span>
+        <div class="price-main">
+          <span class="price-amount" id="stickyTotal">฿90</span>
+          <span class="quote-pill" id="stickyQuotePill">+ ประเมินเพิ่ม</span>
+        </div>
+        <span class="price-breakdown" id="stickyBreakdown">วาด ฿90</span>
+      </div>
+      <button type="button" class="btn-pop btn-coral sticky-cta" id="stickyBtn" onclick="handleStickyAction()">
+        ถัดไป: ตกแต่ง →
+      </button>
+    </div>
+  </div>
+
+  <!-- กล่องดูตัวอย่างใบสั่งงานก่อนส่ง -->
+  <div class="mini-modal" id="previewModal" onclick="closePreviewModal()">
+    <div class="mini-modal-box" onclick="event.stopPropagation()">
+      <h3>🧾 ตัวอย่างข้อความใบสั่งงาน</h3>
+      <p>กดคัดลอกแล้วนำไปวางในแชท พร้อมแนบรูปต้นฉบับที่ต้องการให้วาดได้เลยค่ะ</p>
+      <textarea class="copy-preview" id="copyPreviewText" readonly></textarea>
+      <div class="action-row" style="margin-top:0;">
+        <button type="button" class="btn-pop btn-green" onclick="copyFromModal()">📋 คัดลอกข้อความ</button>
+        <button type="button" class="btn-pop btn-white" onclick="closePreviewModal()">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       ⚙️ CONFIG — แก้ราคา, ลิงก์ร้าน และตัวเลือกทั้งหมดได้จากจุดนี้จุดเดียว!
+       ===================================================================== */
+    const CONFIG = {
+      shopName: 'BENZ paintly gallery',
+      instagramUrl: 'https://instagram.com/2024.beapaint/',
+      facebookUrl: 'https://facebook.com/BENZpaintly', // ← เปลี่ยนเป็นลิงก์เพจ Facebook ของคุณที่นี่
+      // ถ้าอนาคตอยากบันทึกใบสั่งงานลง Google Sheets ผ่าน Apps Script ให้นำลิงก์ /exec มาวางที่นี่ (ตอนนี้เว้นว่างไว้ได้ค่ะ)
+      orderApiUrl: '',
+
+      // 1. แพ็กเกจหลัก (วาดเหมา 1–2 คนราคาปกติ)
+      basePackages: [
+        {
+          id: 'std90',
+          name: 'Standard (เริ่มต้น)',
+          sub: 'วาดเหมา 1–2 คน • เรทมาตรฐาน',
+          price: 90,
+          icon: 'brush'
+        },
+        {
+          id: 'std100',
+          name: 'Standard (เพิ่มดีเทล)',
+          sub: 'วาดเหมา 1–2 คน • ชุด/ท่าทางละเอียดขึ้น',
+          price: 100,
+          icon: 'sparkleBrush'
+        }
+      ],
+
+      // 2. เรทเพิ่มจำนวนคน และสัตว์เลี้ยง
+      includedPeople: 2,    // 1–2 คนคิดราคาเหมาปกติ (ไม่บวกเพิ่ม)
+      extraPersonPrice: 20, // คนที่ 3 เป็นต้นไป +20 บ./คน
+      maxPeople: 10,
+      petPrice: 10,         // สัตว์เลี้ยง +10 บ./ตัว
+      maxPets: 6,
+
+      // 3. ออปชันตกแต่งเพิ่มเติม (แท็บ 2)
+      addons: [
+        {
+          id: 'bg_simple',
+          name: 'พื้นหลังสีพื้น',
+          sub: 'ตกแต่งเล็กน้อย + ข้อความ 1–2 คำ',
+          price: 0,
+          type: 'free',
+          defaultSelected: true,
+          exclusiveGroup: 'bg',
+          icon: 'flower'
+        },
+        {
+          id: 'bg_detail',
+          name: 'ฉากหลังละเอียด',
+          sub: 'สถานที่ / บรรยากาศเต็มเฟรม',
+          price: 0,
+          type: 'quote',
+          exclusiveGroup: 'bg',
+          icon: 'house'
+        },
+        {
+          id: 'full_body_note',
+          name: 'เต็มตัว / ชุดเยอะ',
+          sub: 'ขอวาดเต็มตัวหรือพร็อพละเอียดพิเศษ',
+          price: 0,
+          type: 'quote',
+          icon: 'dress'
+        },
+        {
+          id: 'extra_text',
+          name: 'ข้อความยาว / ธีมการ์ด',
+          sub: 'ใส่ประโยคอวยพรยาวหรือจัดอาร์ตเวิร์ก',
+          price: 0,
+          type: 'quote',
+          icon: 'letter'
+        },
+        {
+          id: 'png_trans',
+          name: 'ไฟล์พื้นหลังใส',
+          sub: 'ไฟล์ PNG โปร่งใส (แจ้งใช้งานได้)',
+          price: 0,
+          type: 'free',
+          icon: 'layers'
+        },
+        {
+          id: 'rush_order',
+          name: 'เร่งงานด่วน',
+          sub: 'เช็กคิวและตกลงเรททางแชท',
+          price: 0,
+          type: 'locked',
+          icon: 'lock'
+        }
+      ],
+
+      // 4. รูปแบบรับงาน (ไฟล์อย่างเดียว / งานพิมพ์ + กรอบ 4x6 ถึง A4)
+      // ⚠️ ราคากรอบด้านล่างเป็น "ราคาตัวอย่าง" ให้แก้ให้ตรงกับต้นทุนกรอบจริงของคุณนะคะ
+      outputs: [
+        {
+          id: 'digital',
+          name: 'ไฟล์ดิจิทัลอย่างเดียว',
+          sub: 'ส่งทางแชท/ไดรฟ์ คมชัดพร้อมใช้',
+          price: 0,
+          isPhysical: false,
+          shippingTier: null,
+          icon: 'tablet'
+        },
+        {
+          id: 'frame_4x6',
+          name: 'พิมพ์ + กรอบ 4×6"',
+          sub: 'กรอบสีขาว ขนาด 0.5 inch </br>(สีอื่นสอบถามเพิ่มเติมได้ค่ะ)',
+          price: 150,
+          isPhysical: true,
+          shippingTier: 'small',
+          icon: 'frameSm'
+        },
+        {
+          id: 'frame_5x7',
+          name: 'พิมพ์ + กรอบ 5×7"',
+          sub: 'กรอบสีขาว ขนาด 0.5 inch </br>(สีอื่นสอบถามเพิ่มเติมได้ค่ะ)',
+          price: 170,
+          isPhysical: true,
+          shippingTier: 'small',
+          icon: 'frameMd'
+        },
+        {
+          id: 'frame_8x10',
+          name: 'พิมพ์ + กรอบ 6×8"',
+          sub: 'กรอบสีขาว ขนาด 0.5 inch </br>(สีอื่นสอบถามเพิ่มเติมได้ค่ะ)',
+          price: 220,
+          isPhysical: true,
+          shippingTier: 'large',
+          icon: 'frameLg'
+        },
+        {
+          id: 'frame_a4',
+          name: 'พิมพ์ + กรอบ A4',
+          sub: 'กรอบสีขาว ขนาด 0.5 inch </br>(สีอื่นสอบถามเพิ่มเติมได้ค่ะ)',
+          price: 260,
+          isPhysical: true,
+          shippingTier: 'large',
+          icon: 'frameA4'
+        }
+      ],
+
+      // 5. ค่าส่ง EMS (ตจว.) แยก 2 เรทตามขนาดกรอบ + บวกเพิ่มเมื่อสั่งหลายกรอบ
+      // ⚠️ ตัวเลขนี้เป็น "ค่าประมาณการรวมกล่อง+กันกระแทก" กรุณาชั่งจริงเทียบเรท ปณ. ก่อนใช้งานจริงนะคะ
+      shippingMethods: [
+        {
+          id: 'pickup',
+          name: 'รับเอง / นัดรับ',
+          sub: 'ไม่มีค่าจัดส่ง',
+          icon: 'hand'
+        },
+        {
+          id: 'ems',
+          name: 'จัดส่ง EMS (ตจว.)',
+          sub: 'รวมค่ากล่อง & กันกระแทก (ค่าประมาณ)',
+          icon: 'box'
+        }
+      ],
+      emsRates: {
+        small: 60,           // 4×6 และ 5×7 (ค่าตัวอย่าง)
+        large: 80,           // 8×10 และ A4 (ค่าตัวอย่าง)
+        extraPerFrame: 15    // กรอบที่ 2 ขึ้นไป +15 บ./กรอบ (ค่าตัวอย่าง)
+      },
+      maxFrames: 5
+    };
+
+    /* =====================================================================
+       🎨 CUSTOM SVG ICONS
+       ===================================================================== */
+    const ICONS = {
+      coin: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#F7DA73" stroke="#2E2620" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#2E2620" font-family="Prompt, sans-serif">฿</text></svg>`,
+      brush: `<svg viewBox="0 0 64 64" fill="none"><path d="M18 46L42 14C44 11 49 11 50 14C51 17 48 21 46 22L24 50" fill="#F7DA73" stroke="#2E2620" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 44C16 42 11 47 11 54C18 55 24 52 25 47" fill="#FF8C8C" stroke="#2E2620" stroke-width="3.2" stroke-linejoin="round"/><circle cx="17" cy="20" r="4" fill="#A9E086" stroke="#2E2620" stroke-width="2.5"/></svg>`,
+      sparkleBrush: `<svg viewBox="0 0 64 64" fill="none"><path d="M18 48L44 15C46 12 51 13 51 16C51 19 48 22 46 24L25 51" fill="#A8DCFA" stroke="#2E2620" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 45C15 43 11 48 11 55C18 55 24 52 25 48" fill="#F7DA73" stroke="#2E2620" stroke-width="3.2" stroke-linejoin="round"/><path d="M21 12L23 18L29 20L23 22L21 28L19 22L13 20L19 18L21 12Z" fill="#FF8C8C" stroke="#2E2620" stroke-width="2.2" stroke-linejoin="round"/><circle cx="48" cy="40" r="4" fill="#A9E086" stroke="#2E2620" stroke-width="2.5"/></svg>`,
+      person1: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="23" r="10" fill="#FFE1C8" stroke="#2E2620" stroke-width="3"/><path d="M22 21C22 14 27 11 32 11C37 11 42 14 42 21" fill="#7D5A44" stroke="#2E2620" stroke-width="3"/><path d="M16 52C16 41 23 36 32 36C41 36 48 41 48 52Z" fill="#FF8C8C" stroke="#2E2620" stroke-width="3" stroke-linejoin="round"/><circle cx="28.5" cy="24" r="1.8" fill="#2E2620"/><circle cx="35.5" cy="24" r="1.8" fill="#2E2620"/></svg>`,
+      person2: `<svg viewBox="0 0 64 64" fill="none"><circle cx="22" cy="25" r="8.5" fill="#FFE1C8" stroke="#2E2620" stroke-width="3"/><circle cx="42" cy="25" r="8.5" fill="#FFE1C8" stroke="#2E2620" stroke-width="3"/><path d="M10 51C10 42 15 38 22 38C29 38 33 42 33 51Z" fill="#FF8C8C" stroke="#2E2620" stroke-width="3" stroke-linejoin="round"/><path d="M31 51C31 42 35 38 42 38C49 38 54 42 54 51Z" fill="#A8DCFA" stroke="#2E2620" stroke-width="3" stroke-linejoin="round"/><path d="M32 11C30 8 26 9 27 13C28 15 32 17 32 17C32 17 36 15 37 13C38 9 34 8 32 11Z" fill="#FF5D5D" stroke="#2E2620" stroke-width="2"/></svg>`,
+      person3: `<svg viewBox="0 0 64 64" fill="none"><circle cx="17" cy="28" r="7" fill="#FFE1C8" stroke="#2E2620" stroke-width="2.8"/><circle cx="47" cy="28" r="7" fill="#FFE1C8" stroke="#2E2620" stroke-width="2.8"/><path d="M7 51C7 43 11 39 17 39C23 39 27 43 27 51Z" fill="#A9E086" stroke="#2E2620" stroke-width="2.8"/><path d="M37 51C37 43 41 39 47 39C53 39 57 43 57 51Z" fill="#A8DCFA" stroke="#2E2620" stroke-width="2.8"/><circle cx="32" cy="22" r="8.5" fill="#FFE1C8" stroke="#2E2620" stroke-width="3"/><path d="M20 53C20 42 25 36 32 36C39 36 44 42 44 53Z" fill="#F7DA73" stroke="#2E2620" stroke-width="3"/></svg>`,
+      person4: `<svg viewBox="0 0 64 64" fill="none"><circle cx="19" cy="21" r="7" fill="#FFE1C8" stroke="#2E2620" stroke-width="2.8"/><circle cx="45" cy="21" r="7" fill="#FFE1C8" stroke="#2E2620" stroke-width="2.8"/><circle cx="16" cy="40" r="6.5" fill="#FFE1C8" stroke="#2E2620" stroke-width="2.8"/><circle cx="48" cy="40" r="6.5" fill="#FFE1C8" stroke="#2E2620" stroke-width="2.8"/><rect x="24" y="29" width="16" height="16" rx="8" fill="#F7DA73" stroke="#2E2620" stroke-width="2.8"/><path d="M32 33V41M28 37H36" stroke="#2E2620" stroke-width="2.8" stroke-linecap="round"/></svg>`,
+      pet: `<svg viewBox="0 0 64 64" fill="none"><path d="M18 28L16 14L27 21C29 20.5 35 20.5 37 21L48 14L46 28C50 32 51 40 46 46C42 50 37 51 32 51C27 51 22 50 18 46C13 40 14 32 18 28Z" fill="#D5A67E" stroke="#2E2620" stroke-width="3" stroke-linejoin="round"/><ellipse cx="32" cy="39" rx="9" ry="7" fill="#FFFDF8" stroke="#2E2620" stroke-width="2.2"/><circle cx="24" cy="32" r="2.2" fill="#2E2620"/><circle cx="40" cy="32" r="2.2" fill="#2E2620"/><ellipse cx="32" cy="37" rx="3" ry="2.2" fill="#2E2620"/><path d="M29 41C30.5 43 33.5 43 35 41" stroke="#2E2620" stroke-width="2" stroke-linecap="round"/></svg>`,
+      flower: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="20" r="8" fill="#FFD3D3" stroke="#2E2620" stroke-width="2.8"/><circle cx="44" cy="31" r="8" fill="#FFD3D3" stroke="#2E2620" stroke-width="2.8"/><circle cx="39" cy="45" r="8" fill="#FFD3D3" stroke="#2E2620" stroke-width="2.8"/><circle cx="25" cy="45" r="8" fill="#FFD3D3" stroke="#2E2620" stroke-width="2.8"/><circle cx="20" cy="31" r="8" fill="#FFD3D3" stroke="#2E2620" stroke-width="2.8"/><circle cx="32" cy="33" r="8" fill="#F7DA73" stroke="#2E2620" stroke-width="2.8"/></svg>`,
+      house: `<svg viewBox="0 0 64 64" fill="none"><path d="M12 31L32 13L52 31" fill="#FF8C8C" stroke="#2E2620" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="31" width="30" height="22" rx="3" fill="#FFFDF8" stroke="#2E2620" stroke-width="3"/><rect x="27" y="39" width="10" height="14" rx="2" fill="#F7DA73" stroke="#2E2620" stroke-width="2.5"/><circle cx="49" cy="17" r="4" fill="#A8DCFA" stroke="#2E2620" stroke-width="2.2"/></svg>`,
+      dress: `<svg viewBox="0 0 64 64" fill="none"><path d="M24 14L32 20L40 14L43 24L38 28L49 52H15L26 28L21 24L24 14Z" fill="#A8DCFA" stroke="#2E2620" stroke-width="3" stroke-linejoin="round"/><path d="M26 29H38" stroke="#FF5D5D" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="39" r="3" fill="#F7DA73" stroke="#2E2620" stroke-width="2"/></svg>`,
+      letter: `<svg viewBox="0 0 64 64" fill="none"><rect x="10" y="18" width="44" height="30" rx="5" fill="#FFFDF8" stroke="#2E2620" stroke-width="3"/><path d="M12 21L32 36L52 21" stroke="#2E2620" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="35" r="5" fill="#FF8C8C" stroke="#2E2620" stroke-width="2.2"/></svg>`,
+      layers: `<svg viewBox="0 0 64 64" fill="none"><path d="M12 24L32 13L52 24L32 35L12 24Z" fill="#A9E086" stroke="#2E2620" stroke-width="3" stroke-linejoin="round"/><path d="M12 34L32 45L52 34" stroke="#2E2620" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 43L32 54L52 43" stroke="#78B856" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      lock: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="34" r="21" fill="#F7DA73" stroke="#B7A3B8" stroke-width="3.5"/><path d="M24 31V25C24 20.5 27.5 17 32 17C36.5 17 40 20.5 40 25V31" stroke="#2E2620" stroke-width="3.5" stroke-linecap="round"/><rect x="20" y="30" width="24" height="17" rx="4" fill="#FFFDF8" stroke="#2E2620" stroke-width="3"/><circle cx="32" cy="38" r="2.5" fill="#2E2620"/></svg>`,
+      tablet: `<svg viewBox="0 0 64 64" fill="none"><rect x="14" y="10" width="36" height="44" rx="5" fill="#A8DCFA" stroke="#2E2620" stroke-width="3"/><rect x="19" y="15" width="26" height="30" rx="2" fill="#FFFDF8" stroke="#2E2620" stroke-width="2.2"/><circle cx="32" cy="49.5" r="2.2" fill="#2E2620"/><path d="M23 35L29 26L35 32L40 24L43 35H23Z" fill="#A9E086" stroke="#2E2620" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      frameSm: `<svg viewBox="0 0 64 64" fill="none"><rect x="19" y="18" width="26" height="30" rx="3" fill="#D5A67E" stroke="#2E2620" stroke-width="3"/><rect x="24" y="23" width="16" height="20" rx="1.5" fill="#FFFDF8" stroke="#2E2620" stroke-width="2"/><circle cx="32" cy="31" r="4" fill="#FF8C8C" stroke="#2E2620" stroke-width="1.8"/></svg>`,
+      frameMd: `<svg viewBox="0 0 64 64" fill="none"><rect x="16" y="14" width="32" height="36" rx="3.5" fill="#E6B980" stroke="#2E2620" stroke-width="3"/><rect x="22" y="20" width="20" height="24" rx="1.5" fill="#FFFDF8" stroke="#2E2620" stroke-width="2"/><circle cx="32" cy="30" r="5" fill="#F7DA73" stroke="#2E2620" stroke-width="1.8"/><path d="M25 40C27 36 37 36 39 40" stroke="#78B856" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      frameLg: `<svg viewBox="0 0 64 64" fill="none"><rect x="13" y="12" width="38" height="40" rx="3.5" fill="#C9986B" stroke="#2E2620" stroke-width="3"/><rect x="19" y="18" width="26" height="28" rx="1.5" fill="#FFFDF8" stroke="#2E2620" stroke-width="2"/><path d="M22 40L30 29L36 36L41 31L43 40H22Z" fill="#A8DCFA" stroke="#2E2620" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      frameA4: `<svg viewBox="0 0 64 64" fill="none"><rect x="11" y="8" width="42" height="48" rx="4" fill="#9E6F47" stroke="#2E2620" stroke-width="3"/><rect x="17" y="14" width="30" height="36" rx="2" fill="#FFFDF8" stroke="#2E2620" stroke-width="2.2"/><circle cx="27" cy="24" r="4.5" fill="#F7DA73" stroke="#2E2620" stroke-width="1.8"/><path d="M20 44L29 33L36 40L42 32L44 44H20Z" fill="#A9E086" stroke="#2E2620" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      hand: `<svg viewBox="0 0 64 64" fill="none"><path d="M12 40H26L34 43C38 44 44 41 51 35C53 33 51 29 48 31L39 36H30C33 34 33 29 29 29H19C16 29 12 32 12 36V40Z" fill="#FFE1C8" stroke="#2E2620" stroke-width="3" stroke-linejoin="round"/><rect x="26" y="13" width="16" height="14" rx="3" fill="#FF8C8C" stroke="#2E2620" stroke-width="2.6"/><path d="M34 13V27M26 20H42" stroke="#F7DA73" stroke-width="2.5"/></svg>`,
+      box: `<svg viewBox="0 0 64 64" fill="none"><path d="M12 22L32 12L52 22V44L32 54L12 44V22Z" fill="#E3BC8E" stroke="#2E2620" stroke-width="3" stroke-linejoin="round"/><path d="M12 22L32 32L52 22M32 32V54" stroke="#2E2620" stroke-width="3" stroke-linejoin="round"/><path d="M22 17L42 27" stroke="#FF5D5D" stroke-width="4" stroke-linecap="round"/></svg>`
+    };
+
+    /* =====================================================================
+       STATE & PRICE CALCULATION (เรทเหมา 1–2 คนราคาปกติ เพิ่มคนที่ 3 ขึ้นไป +20 บ./คน)
+       ===================================================================== */
+    const state = {
+      activeTab: 'tab-basic',
+      baseId: CONFIG.basePackages[0].id,
+      peopleCount: 1,
+      petCount: 0,
+      selectedAddons: new Set(
+        CONFIG.addons.filter(a => a.defaultSelected).map(a => a.id)
+      ),
+      outputId: 'digital',
+      frameQty: 1,
+      shippingMethod: 'pickup'
+    };
+
+    function getBase() {
+      return CONFIG.basePackages.find(b => b.id === state.baseId) || CONFIG.basePackages[0];
+    }
+
+    function getOutput() {
+      return CONFIG.outputs.find(o => o.id === state.outputId) || CONFIG.outputs[0];
+    }
+
+    function calcPrices() {
+      const base = getBase();
+      const peopleCount = state.peopleCount;
+      const petCount = state.petCount;
+      const extraPeople = Math.max(0, peopleCount - CONFIG.includedPeople);
+      const peopleAdd = extraPeople * CONFIG.extraPersonPrice;
+      const petAdd = petCount * CONFIG.petPrice;
+      const drawTotal = base.price + peopleAdd + petAdd;
+
+      const output = getOutput();
+      const frameQty = output.isPhysical ? state.frameQty : 0;
+      const frameTotal = output.isPhysical ? output.price * state.frameQty : 0;
+
+      let shippingTotal = 0;
+      if (output.isPhysical && state.shippingMethod === 'ems') {
+        const tierRate = CONFIG.emsRates[output.shippingTier] || CONFIG.emsRates.small;
+        shippingTotal = tierRate + Math.max(0, state.frameQty - 1) * CONFIG.emsRates.extraPerFrame;
+      }
+
+      const quoteAddons = CONFIG.addons.filter(
+        a => a.type === 'quote' && state.selectedAddons.has(a.id)
+      );
+
+      return {
+        base,
+        peopleCount,
+        petCount,
+        extraPeople,
+        peopleAdd,
+        petAdd,
+        drawTotal,
+        output,
+        frameQty,
+        frameTotal,
+        shippingTotal,
+        quoteAddons,
+        grandTotal: drawTotal + frameTotal + shippingTotal
+      };
+    }
+
+    function getPeopleIcon(count) {
+      if (count <= 1) return ICONS.person1;
+      if (count === 2) return ICONS.person2;
+      if (count === 3) return ICONS.person3;
+      return ICONS.person4;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.folder-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+      });
+      document.querySelectorAll('.tab-pane').forEach(pane => {
+        pane.classList.toggle('active', pane.id === tabId);
+      });
+      updateSummaryUI();
+      // เลื่อนขึ้นด้านบนสุดของแท็บแบบนุ่มนวลหากเลื่อนอยู่ด้านล่าง
+      const wrap = document.querySelector('.closet-wrap');
+      if (wrap) {
+        const rect = wrap.getBoundingClientRect();
+        if (rect.top < 0) {
+          wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function selectBase(id) {
+      state.baseId = id;
+      renderAll();
+    }
+
+    function setPeople(n) {
+      state.peopleCount = Math.min(CONFIG.maxPeople, Math.max(1, n));
+      renderAll();
+    }
+
+    function changePeople(delta) {
+      setPeople(state.peopleCount + delta);
+    }
+
+    function changePets(delta) {
+      state.petCount = Math.min(CONFIG.maxPets, Math.max(0, state.petCount + delta));
+      renderAll();
+    }
+
+    function toggleAddon(id) {
+      const item = CONFIG.addons.find(a => a.id === id);
+      if (!item) return;
+      if (item.type === 'locked') {
+        showToast('งานด่วน: เช็กคิวหน้าแกลอรี่แล้วทักแชทสอบถามได้เลยค่ะ');
+        return;
+      }
+      if (item.exclusiveGroup) {
+        CONFIG.addons
+          .filter(a => a.exclusiveGroup === item.exclusiveGroup)
+          .forEach(a => state.selectedAddons.delete(a.id));
+        state.selectedAddons.add(id);
+      } else {
+        if (state.selectedAddons.has(id)) {
+          state.selectedAddons.delete(id);
+        } else {
+          state.selectedAddons.add(id);
+        }
+      }
+      renderAll();
+    }
+
+    function selectOutput(id) {
+      state.outputId = id;
+      const out = getOutput();
+      if (!out.isPhysical) {
+        state.shippingMethod = 'pickup';
+      }
+      renderAll();
+    }
+
+    function changeFrameQty(delta) {
+      state.frameQty = Math.min(CONFIG.maxFrames, Math.max(1, state.frameQty + delta));
+      renderAll();
+    }
+
+    function selectShipping(id) {
+      state.shippingMethod = id;
+      renderAll();
+    }
+
+    /* ================= RENDER SECTIONS ================= */
+    function renderBaseGrid() {
+      const el = document.getElementById('baseGrid');
+      el.innerHTML = CONFIG.basePackages.map(pkg => {
+        const active = state.baseId === pkg.id;
+        return `
+          <button type="button" class="item-card ${active ? 'selected' : ''}" onclick="selectBase('${pkg.id}')">
+            <span class="check-badge">✓</span>
+            <div class="item-icon">${ICONS[pkg.icon]}</div>
+            <div class="card-body">
+              <div class="item-name">${pkg.name}</div>
+              <div class="item-sub">${pkg.sub}</div>
+              <div class="item-price"><span class="coin-dot">${ICONS.coin}</span> ${pkg.price} บ.</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderPeopleQuickGrid() {
+      const presets = [
+        { count: 1, label: '1 คน', sub: 'เรทเหมาปกติ', icon: 'person1' },
+        { count: 2, label: '2 คน', sub: 'เรทเหมาปกติ', icon: 'person2' },
+        { count: 3, label: '3 คน', sub: 'Plus (+1 คน)', icon: 'person3' },
+        { count: 4, label: '4 คน', sub: 'Plus (+2 คน)', icon: 'person4' }
+      ];
+      document.getElementById('peopleQuickGrid').innerHTML = presets.map(p => {
+        const active = state.peopleCount === p.count;
+        const extra = Math.max(0, p.count - CONFIG.includedPeople);
+        const addCost = extra * CONFIG.extraPersonPrice;
+        return `
+          <button type="button" class="item-card ${active ? 'selected' : ''}" onclick="setPeople(${p.count})">
+            <span class="check-badge">✓</span>
+            <div class="item-icon">${ICONS[p.icon]}</div>
+            <div class="item-name">${p.label}</div>
+            <div class="item-sub">${p.sub}</div>
+            <div class="item-price ${addCost === 0 ? 'free' : ''}">
+              ${addCost === 0 ? '✓ รวมในแพ็ก' : `<span class="coin-dot">${ICONS.coin}</span> +${addCost} บ.`}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const p = calcPrices();
+      document.getElementById('peopleCountVal').textContent = p.peopleCount;
+      document.getElementById('peopleMinus').disabled = p.peopleCount <= 1;
+      document.getElementById('peoplePlus').disabled = p.peopleCount >= CONFIG.maxPeople;
+
+      if (p.extraPeople === 0) {
+        document.getElementById('peopleLabelText').textContent = `จำนวน ${p.peopleCount} คน (เรทเหมาปกติ 1–2 คน)`;
+        document.getElementById('peopleSubText').textContent = 'ไม่บวกเพิ่ม • คนที่ 3 เป็นต้นไปคิดเพิ่ม +20 บ./คน';
+      } else {
+        document.getElementById('peopleLabelText').textContent = `จำนวน ${p.peopleCount} คน (Plus +${p.peopleAdd} บ.)`;
+        document.getElementById('peopleSubText').textContent = `เพิ่มจากเรทเหมา 1–2 คน จำนวน ${p.extraPeople} คน (สูงสุด ${CONFIG.maxPeople} คน)`;
+      }
+      document.getElementById('stepperPeopleIcon').innerHTML = getPeopleIcon(p.peopleCount);
+    }
+
+    function renderAddons() {
+      const p = calcPrices();
+      document.getElementById('stepperPetIcon').innerHTML = ICONS.pet;
+      document.getElementById('petCountVal').textContent = p.petCount;
+      document.getElementById('petMinus').disabled = p.petCount <= 0;
+      document.getElementById('petPlus').disabled = p.petCount >= CONFIG.maxPets;
+      document.getElementById('petLabelText').textContent = p.petCount === 0
+        ? 'ไม่ได้เลือกสัตว์เลี้ยง'
+        : `เพิ่มสัตว์เลี้ยง ${p.petCount} ตัว (+${p.petAdd} บ.)`;
+
+      document.getElementById('addonGrid').innerHTML = CONFIG.addons.map(a => {
+        const isLocked = a.type === 'locked';
+        const isSelected = state.selectedAddons.has(a.id);
+        let cls = 'item-card';
+        if (isLocked) cls += ' locked-clickable';
+        else if (isSelected && a.type === 'quote') cls += ' quote-selected';
+        else if (isSelected) cls += ' selected';
+
+        let priceHtml = `<div class="item-price free">✓ ฟรี</div>`;
+        if (a.type === 'quote') priceHtml = `<div class="item-price quote">ประเมินเพิ่ม</div>`;
+        if (isLocked) priceHtml = `<div class="item-price quote">ทักแชทสอบถาม</div>`;
+
+        return `
+          <button type="button" class="${cls}" onclick="toggleAddon('${a.id}')">
+            <span class="check-badge">${a.type === 'quote' ? '?' : '✓'}</span>
+            <div class="item-icon">${ICONS[a.icon]}</div>
+            <div class="item-name">${a.name}</div>
+            <div class="item-sub">${a.sub}</div>
+            ${priceHtml}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderOutputAndShipping() {
+      document.getElementById('outputGrid').innerHTML = CONFIG.outputs.map(o => {
+        const active = state.outputId === o.id;
+        return `
+          <button type="button" class="item-card ${active ? 'selected' : ''}" onclick="selectOutput('${o.id}')">
+            <span class="check-badge">✓</span>
+            <div class="item-icon">${ICONS[o.icon]}</div>
+            <div class="item-name">${o.name}</div>
+            <div class="item-sub">${o.sub}</div>
+            <div class="item-price ${o.price === 0 ? 'free' : ''}">
+              ${o.price === 0 ? '✓ ฟรี (+0 บ.)' : `<span class="coin-dot">${ICONS.coin}</span> +${o.price} บ.`}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const out = getOutput();
+      const qtyWrap = document.getElementById('frameQtyWrap');
+      const lockNotice = document.getElementById('shippingLockedNotice');
+      const shipGrid = document.getElementById('shippingGrid');
+      const shipFormBox = document.getElementById('shippingFormBox');
+
+      if (!out.isPhysical) {
+        qtyWrap.style.display = 'none';
+        lockNotice.style.display = 'block';
+        shipGrid.style.display = 'none';
+        shipFormBox.classList.remove('show');
+        return;
+      }
+
+      qtyWrap.style.display = 'block';
+      document.getElementById('stepperFrameIcon').innerHTML = ICONS[out.icon];
+      document.getElementById('frameQtyVal').textContent = state.frameQty;
+      document.getElementById('frameMinus').disabled = state.frameQty <= 1;
+      document.getElementById('framePlus').disabled = state.frameQty >= CONFIG.maxFrames;
+      document.getElementById('frameQtyLabel').textContent = `จำนวน ${state.frameQty} กรอบ (฿${(out.price * state.frameQty).toLocaleString()})`;
+
+      lockNotice.style.display = 'none';
+      shipGrid.style.display = 'grid';
+
+      const emsCost = (CONFIG.emsRates[out.shippingTier] || CONFIG.emsRates.small)
+        + Math.max(0, state.frameQty - 1) * CONFIG.emsRates.extraPerFrame;
+
+      shipGrid.innerHTML = CONFIG.shippingMethods.map(m => {
+        const active = state.shippingMethod === m.id;
+        const cost = m.id === 'ems' ? emsCost : 0;
+        return `
+          <button type="button" class="item-card ${active ? 'selected' : ''}" onclick="selectShipping('${m.id}')">
+            <span class="check-badge">✓</span>
+            <div class="item-icon">${ICONS[m.icon]}</div>
+            <div class="card-body">
+              <div class="item-name">${m.name}</div>
+              <div class="item-sub">${m.sub}</div>
+              <div class="item-price ${cost === 0 ? 'free' : ''}">
+                ${cost === 0 ? '✓ ฟรี (+0 บ.)' : `<span class="coin-dot">${ICONS.coin}</span> +${cost} บ.`}
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      shipFormBox.classList.toggle('show', state.shippingMethod === 'ems');
+    }
+
+    /* ================= กล่องสรุป "ออเดอร์ของฉัน" แยกตาม 3 แท็บบน ขยายลงล่างทั้งหมด ================= */
+    function renderSummaryRow({ tab, iconHtml, name, sub, stateCls, badgeCls, badgeText }) {
+      return `
+        <button type="button" class="summary-row ${stateCls}" onclick="switchTab('${tab}')">
+          <div class="summary-row-left">
+            <div class="summary-row-ico">${iconHtml}</div>
+            <div class="summary-row-text">
+              <div class="summary-row-name">${name}</div>
+              <div class="summary-row-sub">${sub}</div>
+            </div>
+          </div>
+          <span class="summary-badge ${badgeCls}">${badgeText}</span>
+        </button>
+      `;
+    }
+
+    function renderShelf() {
+      const p = calcPrices();
+
+      // กลุ่ม 1: พื้นฐาน & จำนวนคน
+      const basicRows = [
+        renderSummaryRow({
+          tab: 'tab-basic',
+          iconHtml: ICONS[p.base.icon],
+          name: 'แพ็กเกจหลัก',
+          sub: p.base.name,
+          stateCls: 'state-active',
+          badgeCls: 'badge-price',
+          badgeText: `${p.base.price} บ.`
+        }),
+        renderSummaryRow({
+          tab: 'tab-basic',
+          iconHtml: getPeopleIcon(p.peopleCount),
+          name: `จำนวนคนในภาพ (${p.peopleCount} คน)`,
+          sub: p.extraPeople === 0
+            ? 'อยู่ในเรทเหมาปกติ 1–2 คน'
+            : `Plus เพิ่มคนที่ 3 ขึ้นไป (${p.extraPeople} คน)`,
+          stateCls: p.extraPeople === 0 ? 'state-free' : 'state-active',
+          badgeCls: p.extraPeople === 0 ? 'badge-free' : 'badge-price',
+          badgeText: p.extraPeople === 0 ? 'ฟรี (รวมในแพ็ก)' : `+${p.peopleAdd} บ.`
+        })
+      ];
+
+      // กลุ่ม 2: ตกแต่งเพิ่มเติม (แสดงครบทุกรายการจากแท็บ 2!)
+      const addonRows = [
+        renderSummaryRow({
+          tab: 'tab-addons',
+          iconHtml: ICONS.pet,
+          name: 'สัตว์เลี้ยงในภาพ',
+          sub: p.petCount === 0 ? 'ยังไม่ได้เพิ่มสัตว์เลี้ยง' : `จำนวน ${p.petCount} ตัว (+${CONFIG.petPrice} บ./ตัว)`,
+          stateCls: p.petCount === 0 ? 'state-none' : 'state-active',
+          badgeCls: p.petCount === 0 ? 'badge-none' : 'badge-price',
+          badgeText: p.petCount === 0 ? 'ไม่ได้เลือก' : `+${p.petAdd} บ.`
+        })
+      ];
+
+      CONFIG.addons.forEach(a => {
+        const isSelected = state.selectedAddons.has(a.id);
+        if (a.type === 'locked') {
+          addonRows.push(renderSummaryRow({
+            tab: 'tab-addons',
+            iconHtml: ICONS[a.icon],
+            name: a.name,
+            sub: 'เช็กคิวและตกลงทางแชท',
+            stateCls: 'state-none',
+            badgeCls: 'badge-none',
+            badgeText: 'ไม่ได้เลือก'
+          }));
+        } else if (!isSelected) {
+          addonRows.push(renderSummaryRow({
+            tab: 'tab-addons',
+            iconHtml: ICONS[a.icon],
+            name: a.name,
+            sub: a.sub,
+            stateCls: 'state-none',
+            badgeCls: 'badge-none',
+            badgeText: 'ไม่ได้เลือก'
+          }));
+        } else if (a.type === 'quote') {
+          addonRows.push(renderSummaryRow({
+            tab: 'tab-addons',
+            iconHtml: ICONS[a.icon],
+            name: a.name,
+            sub: a.sub,
+            stateCls: 'state-quote',
+            badgeCls: 'badge-quote',
+            badgeText: 'ประเมินเพิ่ม'
+          }));
+        } else {
+          addonRows.push(renderSummaryRow({
+            tab: 'tab-addons',
+            iconHtml: ICONS[a.icon],
+            name: a.name,
+            sub: a.sub,
+            stateCls: 'state-free',
+            badgeCls: 'badge-free',
+            badgeText: 'ฟรี'
+          }));
+        }
+      });
+
+      // กลุ่ม 3: กรอบรูป & จัดส่ง
+      const outputRows = [
+        renderSummaryRow({
+          tab: 'tab-output',
+          iconHtml: ICONS[p.output.icon],
+          name: 'รูปแบบรับงาน',
+          sub: p.output.isPhysical
+            ? `${p.output.name} × ${p.frameQty} ชิ้น`
+            : p.output.name,
+          stateCls: p.output.isPhysical ? 'state-active' : 'state-free',
+          badgeCls: p.output.isPhysical ? 'badge-price' : 'badge-free',
+          badgeText: p.output.isPhysical ? `+${p.frameTotal} บ.` : 'ฟรี (+0 บ.)'
+        }),
+        renderSummaryRow({
+          tab: 'tab-output',
+          iconHtml: p.output.isPhysical
+            ? (state.shippingMethod === 'ems' ? ICONS.box : ICONS.hand)
+            : ICONS.box,
+          name: 'วิธีรับสินค้า / จัดส่ง',
+          sub: !p.output.isPhysical
+            ? 'รับเฉพาะไฟล์ดิจิทัล จึงไม่ต้องจัดส่ง'
+            : (state.shippingMethod === 'ems' ? 'จัดส่ง EMS (ตจว.) รวมกล่อง+กันกระแทก' : 'รับเอง / นัดรับ'),
+          stateCls: !p.output.isPhysical
+            ? 'state-none'
+            : (state.shippingMethod === 'ems' ? 'state-active' : 'state-free'),
+          badgeCls: !p.output.isPhysical
+            ? 'badge-none'
+            : (state.shippingMethod === 'ems' ? 'badge-price' : 'badge-free'),
+          badgeText: !p.output.isPhysical
+            ? 'ไม่ได้เลือก'
+            : (state.shippingMethod === 'ems' ? `+${p.shippingTotal} บ.` : 'ฟรี (+0 บ.)')
+        })
+      ];
+
+      document.getElementById('orderShelf').innerHTML = `
+        <div class="summary-group">
+          <div class="summary-group-head">
+            <div class="summary-group-title">
+              <span class="summary-group-num">1</span>
+              พื้นฐาน &amp; จำนวนคน
+            </div>
+            <button type="button" class="summary-edit-link" onclick="switchTab('tab-basic')">แก้ไข</button>
+          </div>
+          <div class="summary-list">${basicRows.join('')}</div>
+        </div>
+
+        <div class="summary-group">
+          <div class="summary-group-head">
+            <div class="summary-group-title">
+              <span class="summary-group-num">2</span>
+              ตกแต่งเพิ่มเติม
+            </div>
+            <button type="button" class="summary-edit-link" onclick="switchTab('tab-addons')">แก้ไข</button>
+          </div>
+          <div class="summary-list">${addonRows.join('')}</div>
+        </div>
+
+        <div class="summary-group">
+          <div class="summary-group-head">
+            <div class="summary-group-title">
+              <span class="summary-group-num">3</span>
+              กรอบรูป &amp; จัดส่ง
+            </div>
+            <button type="button" class="summary-edit-link" onclick="switchTab('tab-output')">แก้ไข</button>
+          </div>
+          <div class="summary-list">${outputRows.join('')}</div>
+        </div>
+      `;
+
+      const quoteSuffix = p.quoteAddons.length > 0 ? ' + ประเมินเพิ่ม' : '';
+      document.getElementById('shelfTotalAmount').textContent = `฿${p.grandTotal.toLocaleString()}${quoteSuffix}`;
+    }
+
+    function updateSummaryUI() {
+      const p = calcPrices();
+
+      // Receipt Lines (Tab 4)
+      const lines = [
+        { lbl: `แพ็กเกจ: ${p.base.name} (1–2 คน)`, val: `฿${p.base.price}` }
+      ];
+      if (p.extraPeople > 0) {
+        lines.push({ lbl: `เพิ่มคน (คนที่ 3+) × ${p.extraPeople} คน`, val: `+฿${p.peopleAdd}` });
+      }
+      if (p.petCount > 0) {
+        lines.push({ lbl: `เพิ่มสัตว์เลี้ยง × ${p.petCount} ตัว`, val: `+฿${p.petAdd}` });
+      }
+      const selectedAddList = CONFIG.addons.filter(
+        a => a.type !== 'locked' && state.selectedAddons.has(a.id)
+      );
+      selectedAddList.forEach(a => {
+        lines.push({
+          lbl: `ออปชัน: ${a.name}`,
+          val: a.type === 'quote' ? 'ประเมินเพิ่ม' : 'ฟรี (฿0)'
+        });
+      });
+
+      if (p.output.isPhysical) {
+        lines.push({
+          lbl: `${p.output.name} × ${p.frameQty} ชิ้น`,
+          val: `+฿${p.frameTotal}`
+        });
+        lines.push({
+          lbl: state.shippingMethod === 'ems' ? 'ค่าจัดส่ง EMS (รวมกล่อง+กันกระแทก)' : 'การรับสินค้า: รับเอง/นัดรับ',
+          val: p.shippingTotal > 0 ? `+฿${p.shippingTotal}` : 'ฟรี (฿0)'
+        });
+      } else {
+        lines.push({ lbl: 'รูปแบบรับงาน: ไฟล์ดิจิทัลอย่างเดียว', val: 'ฟรี (฿0)' });
+      }
+
+      document.getElementById('receiptLines').innerHTML = lines
+        .map(l => `<div class="receipt-line"><span class="lbl">${l.lbl}</span><span class="val">${l.val}</span></div>`)
+        .join('');
+
+      const quoteSuffix = p.quoteAddons.length > 0 ? ' +' : '';
+      document.getElementById('receiptTotal').textContent = `฿${p.grandTotal.toLocaleString()}${quoteSuffix}`;
+
+      // Sticky bar
+      document.getElementById('stickyTotal').textContent = `฿${p.grandTotal.toLocaleString()}${quoteSuffix}`;
+      document.getElementById('stickyQuotePill').classList.toggle('show', p.quoteAddons.length > 0);
+
+      const parts = [`วาด ฿${p.drawTotal}`];
+      if (p.frameTotal > 0) parts.push(`กรอบ ฿${p.frameTotal}`);
+      if (p.shippingTotal > 0) parts.push(`EMS ฿${p.shippingTotal}`);
+      document.getElementById('stickyBreakdown').textContent = parts.join(' • ');
+
+      // Sticky CTA button changes by tab
+      const stickyBtn = document.getElementById('stickyBtn');
+      const orderFlow = {
+        'tab-basic': 'ถัดไป: ตกแต่ง →',
+        'tab-addons': 'ถัดไป: กรอบ/ส่ง →',
+        'tab-output': 'ถัดไป: ใบสั่งงาน →',
+        'tab-order': 'คัดลอกใบสั่งงาน'
+      };
+      stickyBtn.textContent = orderFlow[state.activeTab] || 'ถัดไป →';
+    }
+
+    function handleStickyAction() {
+      if (state.activeTab === 'tab-basic') switchTab('tab-addons');
+      else if (state.activeTab === 'tab-addons') switchTab('tab-output');
+      else if (state.activeTab === 'tab-output') switchTab('tab-order');
+      else handleCopyOrder();
+    }
+
+    /* ================= BUILD COPYABLE ORDER TEXT ================= */
+    function buildOrderText() {
+      const p = calcPrices();
+      const name = document.getElementById('custName').value.trim() || '(ยังไม่ระบุ)';
+      const dateRaw = document.getElementById('custDate').value;
+      let dateStr = '(ยังไม่ระบุ)';
+      if (dateRaw) {
+        const [y, m, d] = dateRaw.split('-').map(Number);
+        const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+        dateStr = `${d} ${months[m - 1]} ${y + 543}`;
+      }
+      const channel = document.getElementById('custChannel').value;
+      const handle = document.getElementById('custHandle').value.trim() || '(ไม่ระบุ)';
+      const occasion = document.getElementById('custOccasion').value.trim() || '-';
+      const brief = document.getElementById('custBrief').value.trim() || '-';
+
+      const addLines = CONFIG.addons
+        .filter(a => a.type !== 'locked' && state.selectedAddons.has(a.id))
+        .map(a => `• ${a.name} (${a.type === 'quote' ? 'ประเมินเพิ่ม' : 'ฟรี'})`);
+
+      const lines = [
+        `🎨 ใบสั่งงานวาด — ${CONFIG.shopName}`,
+        `────────────────────`,
+        `ชื่อเล่น: ${name}`,
+        `ช่องทางติดต่อ: ${channel} (${handle})`,
+        `วันที่ใช้งาน: ${dateStr}`,
+        ``,
+        `📌 รายการที่เลือก`,
+        `• แพ็กเกจ: ${p.base.name} (฿${p.base.price} — เรทเหมา 1–2 คน)`,
+        p.extraPeople > 0
+          ? `• จำนวนคน: ${p.peopleCount} คน (Plus เพิ่ม ${p.extraPeople} คน +฿${p.peopleAdd})`
+          : `• จำนวนคน: ${p.peopleCount} คน (รวมในเรทเหมา 1–2 คน)`,
+        p.petCount > 0
+          ? `• สัตว์เลี้ยง: ${p.petCount} ตัว (+฿${p.petAdd})`
+          : `• สัตว์เลี้ยง: ไม่ได้เลือก`,
+        ...addLines,
+        p.output.isPhysical
+          ? `• รูปแบบรับงาน: ${p.output.name} × ${p.frameQty} ชิ้น (+฿${p.frameTotal})`
+          : `• รูปแบบรับงาน: ไฟล์ดิจิทัลอย่างเดียว (ฟรี)`,
+        p.output.isPhysical
+          ? `• การรับสินค้า: ${state.shippingMethod === 'ems' ? `จัดส่ง EMS ตจว. (+฿${p.shippingTotal})` : 'รับเอง / นัดรับ (ฟรี)'}`
+          : null,
+        ``,
+        `💰 ราคาประเมินเริ่มต้นประมาณ: ฿${p.grandTotal.toLocaleString()}${p.quoteAddons.length > 0 ? ' (+ รายการประเมินเพิ่ม)' : ''}`,
+        `*(ราคาสุทธิยืนยันหลังดูรูปต้นฉบับจริง)*`,
+        ``,
+        `📝 โอกาส / ข้อความบนภาพ: ${occasion}`,
+        `รายละเอียดเพิ่มเติม: ${brief}`
+      ].filter(line => line !== null);
+
+      if (p.output.isPhysical && state.shippingMethod === 'ems') {
+        const sName = document.getElementById('shipName').value.trim() || '-';
+        const sPhone = document.getElementById('shipPhone').value.trim() || '-';
+        const sAddr = document.getElementById('shipAddr').value.trim() || '-';
+        lines.push(
+          ``,
+          `📦 ที่อยู่จัดส่ง EMS`,
+          `ผู้รับ: ${sName}`,
+          `โทร: ${sPhone}`,
+          `ที่อยู่: ${sAddr}`
+        );
+      }
+
+      return lines.join('\n');
+    }
+
+    async function copyTextSafe(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (err) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      }
+    }
+
+    async function handleCopyOrder() {
+      const custName = document.getElementById('custName').value.trim();
+      if (!custName) {
+        switchTab('tab-order');
+        document.getElementById('custName').focus();
+        showToast('กรุณากรอกชื่อเล่นก่อนคัดลอกใบสั่งงานนะคะ');
+        return;
+      }
+
+      const text = buildOrderText();
+      const ok = await copyTextSafe(text);
+
+      if (CONFIG.orderApiUrl) {
+        fetch(CONFIG.orderApiUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderText: text, createdAt: new Date().toISOString() })
+        }).catch(() => {});
+      }
+
+      if (ok) {
+        showToast('คัดลอกใบสั่งงานแล้ว! นำไปวางในแชทพร้อมรูปได้เลยค่ะ');
+      }
+      openPreviewModal();
+    }
+
+    function openPreviewModal() {
+      document.getElementById('copyPreviewText').value = buildOrderText();
+      document.getElementById('previewModal').classList.add('open');
+    }
+
+    function closePreviewModal() {
+      document.getElementById('previewModal').classList.remove('open');
+    }
+
+    async function copyFromModal() {
+      const text = document.getElementById('copyPreviewText').value;
+      const ok = await copyTextSafe(text);
+      showToast(ok ? 'คัดลอกเรียบร้อยแล้วค่ะ ✨' : 'กรุณากด Ctrl+C เพื่อคัดลอกข้อความในกล่อง');
+    }
+
+    function renderAll() {
+      renderBaseGrid();
+      renderPeopleQuickGrid();
+      renderAddons();
+      renderOutputAndShipping();
+      renderShelf();
+      updateSummaryUI();
+    }
+
+    // ผูกลิงก์ช่องทางแชทจาก CONFIG
+    document.getElementById('igLinkBtn').href = CONFIG.instagramUrl;
+    document.getElementById('fbLinkBtn').href = CONFIG.facebookUrl;
+
+    renderAll();
+  </script>
+</body>
+</html>
