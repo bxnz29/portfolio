@@ -410,6 +410,109 @@
       font-size: 0.82rem;
       color: var(--text-muted);
     }
+
+    /* ================= QUEUE MODAL ================= */
+    button.btn-link {
+      cursor: pointer;
+      font-family: 'Prompt', sans-serif;
+    }
+
+    .queue-box {
+      background: var(--bg-cream);
+      padding: 24px;
+      border-radius: 14px;
+      border: 2px solid var(--ink-black);
+      box-shadow: 6px 6px 0px var(--border-line);
+      width: 100%;
+      max-width: 520px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .queue-header {
+      border-bottom: 1.5px solid var(--border-line);
+      padding-bottom: 10px;
+    }
+
+    .queue-header h3 {
+      font-size: 1.2rem;
+      color: var(--ink-black);
+    }
+
+    .queue-header p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .queue-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+
+    .queue-item {
+      background: var(--card-white);
+      border: 1.5px solid var(--border-line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 3px 3px 0px var(--border-line);
+    }
+
+    .queue-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .queue-date {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .queue-status {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border-line);
+    }
+
+    .q-working { background: var(--pop-yellow); color: var(--ink-black); }
+    .q-upcoming { background: #DCF2FF; color: #0B4A6F; }
+
+    .queue-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink-black);
+    }
+
+    .queue-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .queue-empty {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 24px 8px;
+      font-size: 0.9rem;
+    }
+
+    .queue-footer {
+      border-top: 1px dashed #BDB9AE;
+      padding-top: 12px;
+      text-align: center;
+    }
+
   </style>
 </head>
 <body>
@@ -446,7 +549,7 @@
       <div class="social-links">
         <a href="https://instagram.com/2024.beapaint/" target="_blank" class="btn-link">Instagram</a>
         <a href="https://facebook.com/BENZpaintly" target="_blank" class="btn-link">Facebook</a>
-        <a href="#contact" onclick="alert('สามารถใส่ลิงก์ LINE OA หรือหน้าต่างเรทราคาตรงนี้ได้เลยครับ')" class="btn-link primary">ทักแชทสั่งวาด / เช็กคิว</a>
+        <button type="button" class="btn-link primary" onclick="openQueueModal()">ทักแชทสั่งวาด / เช็กคิว</button>
       </div>
     </div>
   </header>
@@ -488,6 +591,23 @@
     </div>
   </div>
 
+  <!-- หน้าต่างเช็กคิวงานวาด -->
+  <div class="lightbox" id="queueModal" onclick="closeQueueModal()">
+    <button type="button" class="close-btn" onclick="closeQueueModal()">&times;</button>
+    <div class="queue-box" onclick="event.stopPropagation()">
+      <div class="queue-header">
+        <h3>📅 ตารางคิวงานวาด BENZ paintly</h3>
+        <p>อัปเดตอัตโนมัติจากปฏิทินงานจริง (ล่วงหน้า 90 วัน)</p>
+      </div>
+      <div class="queue-list" id="queueList">
+        <p class="queue-empty">กำลังดึงข้อมูลคิวล่าสุด...</p>
+      </div>
+      <div class="queue-footer">
+        <a href="https://instagram.com" target="_blank" class="btn-link primary">ทักจองคิว / สอบถามเพิ่มเติม</a>
+      </div>
+    </div>
+  </div>
+
   <footer>
     © BENZ paintly gallery • อัปเดตผลงานอัตโนมัติจาก Google Drive
   </footer>
@@ -506,7 +626,7 @@
 
     const OCCASION_LABELS = {
       'BD': '🎂 วันเกิด',
-      'Grad': '🎓 รับปริญญา',
+      'Grad': '🎓 จบการศึกษา',
       'Rank': '🎖️ ประดับยศ',
       'Retire': '💐 เกษียณ/ย้ายงาน',
       'Love': '💍 ครบรอบ/แต่งงาน'
@@ -619,6 +739,78 @@
     }
 
     fetchGallery();
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatThaiDate(dateStr) {
+      const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return `${d} ${months[m - 1]} ${y + 543}`;
+    }
+
+    function getTodayBangkok() {
+      return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
+    }
+
+    async function openQueueModal() {
+      const modal = document.getElementById('queueModal');
+      const listEl = document.getElementById('queueList');
+      modal.classList.add('open');
+
+      listEl.innerHTML = '<p class="queue-empty">กำลังดึงข้อมูลคิวล่าสุด...</p>';
+
+      try {
+        const res = await fetch(`${API_URL}?type=queue`);
+        const data = await res.json();
+
+        if (data.error) {
+          listEl.innerHTML = `<p class="queue-empty">${escapeHtml(data.error)}</p>`;
+          return;
+        }
+
+        if (!Array.isArray(data) || data.length === 0) {
+          listEl.innerHTML = '<p class="queue-empty">ตอนนี้คิวว่างพร้อมรับงานทันทีค่ะ ✨</p>';
+          return;
+        }
+
+        const today = getTodayBangkok();
+        listEl.innerHTML = data.map(ev => {
+          const dateText = ev.startDate === ev.endDate
+            ? formatThaiDate(ev.startDate)
+            : `${formatThaiDate(ev.startDate)} – ${formatThaiDate(ev.endDate)}`;
+
+          const isWorking = today >= ev.startDate && today <= ev.endDate;
+          const badgeClass = isWorking ? 'q-working' : 'q-upcoming';
+          const badgeLabel = isWorking ? 'กำลังดำเนินการ' : 'คิวถัดไป';
+
+          return `
+            <div class="queue-item">
+              <div class="queue-item-top">
+                <span class="queue-date">📅 ${dateText}</span>
+                <span class="queue-status ${badgeClass}">${badgeLabel}</span>
+              </div>
+              <div class="queue-title">${escapeHtml(ev.title)}</div>
+              ${ev.description ? `<div class="queue-desc">${escapeHtml(ev.description)}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        console.error('Queue fetch error:', err);
+        listEl.innerHTML = '<p class="queue-empty">โหลดตารางคิวไม่สำเร็จ กรุณาลองกดเปิดใหม่อีกครั้งค่ะ</p>';
+      }
+    }
+
+    function closeQueueModal() {
+      document.getElementById('queueModal').classList.remove('open');
+    }
+
   </script>
 </body>
 </html>
